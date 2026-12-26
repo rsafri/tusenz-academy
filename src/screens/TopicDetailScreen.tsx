@@ -7,6 +7,8 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { DiagramCard } from '../components/DiagramCard';
+import { MathView } from '../components/MathView';
 import { ProBadge } from '../components/ProBadge';
 import { ProGate } from '../components/ProGate';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
@@ -74,7 +76,23 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
             {topic.isPro ? <ProBadge compact /> : null}
           </View>
           <Text style={styles.topicSub}>{topic.subtitle}</Text>
+          {topic.latex ? (
+            <View style={styles.bannerMathBox}>
+              <MathView
+                latex={topic.latex}
+                color="#FFFFFF"
+                backgroundColor={COLORS.navyLight}
+                fontSize={15}
+                align="center"
+              />
+            </View>
+          ) : null}
         </View>
+
+        <DiagramCard
+          diagramUrl={topic.diagramUrl}
+          caption={topic.diagramCaption}
+        />
 
         {/* Key Concepts */}
         <View style={styles.card}>
@@ -93,7 +111,14 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
           {topic.keyFormulas.map((formula, idx) => (
             <View key={idx} style={styles.formulaRow}>
               <Text style={styles.formulaLabel}>{formula.label}</Text>
-              <Text style={styles.formulaExpr}>{formula.expression}</Text>
+              <MathView
+                latex={formula.latex}
+                fallbackText={formula.expression}
+                color={COLORS.navy}
+                backgroundColor={COLORS.surfaceAlt}
+                fontSize={15.5}
+                fallbackStyle={styles.formulaExpr}
+              />
             </View>
           ))}
         </View>
@@ -110,7 +135,20 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                 </View>
                 <View style={styles.problemBox}>
                   <Text style={styles.problemText}>{example.problem}</Text>
+                  {example.latex ? (
+                    <MathView
+                      latex={example.latex}
+                      color={COLORS.navy}
+                      backgroundColor={COLORS.surfaceAlt}
+                      fontSize={15}
+                      style={styles.exampleMath}
+                    />
+                  ) : null}
                 </View>
+                <DiagramCard
+                  diagramUrl={example.diagramUrl}
+                  caption={example.diagramCaption}
+                />
                 <View style={styles.stepsList}>
                   {example.steps.map((step, i) => (
                     <View key={i} style={styles.stepRow}>
@@ -245,6 +283,13 @@ const styles = StyleSheet.create({
     fontSize: 13.5,
     lineHeight: 19,
   },
+  bannerMathBox: {
+    marginTop: SPACING.sm,
+    backgroundColor: COLORS.navyLight,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+  },
   card: {
     backgroundColor: COLORS.surface,
     borderRadius: RADIUS.lg,
@@ -322,17 +367,21 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   problemBox: {
-    backgroundColor: '#F1F5F9',
+    backgroundColor: COLORS.surfaceAlt,
     borderLeftWidth: 3,
     borderLeftColor: COLORS.teal,
     padding: SPACING.md,
     borderRadius: RADIUS.sm,
+    gap: SPACING.xs,
   },
   problemText: {
     fontSize: 14,
     fontWeight: '600',
     color: COLORS.text,
     lineHeight: 20,
+  },
+  exampleMath: {
+    marginTop: SPACING.xs,
   },
   stepsList: {
     gap: 8,

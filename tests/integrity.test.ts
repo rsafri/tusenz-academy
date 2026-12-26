@@ -1,3 +1,4 @@
+import katex from 'katex';
 import {
   DEFAULT_OFFERINGS,
   FEATURE_MATRIX,
@@ -68,6 +69,40 @@ runTest('Local (SL), Cambridge & Edexcel curriculum & quiz integrity', () => {
       `Quiz ${q.id} has out-of-range correctIndex`
     );
     assert(q.detailedSolution.length > 0, `Quiz ${q.id} needs detailedSolution`);
+  }
+});
+
+runTest('LaTeX formula syntax & KaTeX rendering integrity', () => {
+  const verifyLatex = (label: string, latex?: string) => {
+    if (!latex) return;
+    const html = katex.renderToString(latex, {
+      displayMode: true,
+      throwOnError: true,
+      output: 'html',
+    });
+    assert(html.includes('katex'), `${label} did not produce KaTeX output`);
+  };
+
+  for (const formula of FORMULAS) {
+    assert(
+      typeof formula.latex === 'string' && formula.latex.trim().length > 0,
+      `Formula ${formula.id} is missing a latex string`
+    );
+    verifyLatex(`Formula ${formula.id}`, formula.latex);
+  }
+
+  for (const topic of TOPICS) {
+    verifyLatex(`Topic ${topic.id}`, topic.latex);
+    for (const kf of topic.keyFormulas) {
+      verifyLatex(`Topic ${topic.id} keyFormula ${kf.label}`, kf.latex);
+    }
+    for (const ex of topic.workedExamples) {
+      verifyLatex(`WorkedExample ${ex.id}`, ex.latex);
+    }
+  }
+
+  for (const q of QUIZ_QUESTIONS) {
+    verifyLatex(`Quiz ${q.id}`, q.latex);
   }
 });
 

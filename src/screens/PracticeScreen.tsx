@@ -8,6 +8,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
+import { DiagramCard } from '../components/DiagramCard';
+import { MathView } from '../components/MathView';
 import { ProBadge } from '../components/ProBadge';
 import { ProGate } from '../components/ProGate';
 import { SyllabusSwitcher } from '../components/SyllabusSwitcher';
@@ -208,6 +210,23 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
             {q.difficulty === 'exam' ? 'EXAM LEVEL' : 'CORE PRACTICE'}
           </Text>
           <Text style={styles.qPrompt}>{q.prompt}</Text>
+          {q.latex ? (
+            <View style={styles.qMathBox}>
+              <MathView
+                latex={q.latex}
+                color="#FFFFFF"
+                backgroundColor={COLORS.navyLight}
+                fontSize={16}
+                align="center"
+              />
+            </View>
+          ) : null}
+          <DiagramCard
+            diagramUrl={q.diagramUrl}
+            caption={q.diagramCaption}
+            variant="dark"
+            style={styles.qDiagram}
+          />
         </View>
 
         <View style={styles.optionsWrap}>
@@ -631,6 +650,18 @@ const styles = StyleSheet.create({
     fontSize: 17,
     fontWeight: '700',
     lineHeight: 24,
+  },
+  qMathBox: {
+    marginTop: SPACING.xs,
+    backgroundColor: COLORS.navyLight,
+    borderRadius: RADIUS.md,
+    paddingHorizontal: SPACING.md,
+    paddingVertical: SPACING.sm,
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.14)',
+  },
+  qDiagram: {
+    marginTop: SPACING.xs,
   },
   optionsWrap: {
     gap: SPACING.md,

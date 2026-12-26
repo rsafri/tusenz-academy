@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
+import { DiagramCard } from '../components/DiagramCard';
+import { MathView } from '../components/MathView';
 import { ProBadge } from '../components/ProBadge';
 import { SyllabusSwitcher } from '../components/SyllabusSwitcher';
 import { FORMULAS } from '../data/formulas';
@@ -126,8 +128,19 @@ export const FormulasScreen: React.FC = () => {
               ) : (
                 <>
                   <View style={styles.exprBox}>
-                    <Text style={styles.exprText}>{item.expression}</Text>
+                    <MathView
+                      latex={item.latex}
+                      fallbackText={item.expression}
+                      color={COLORS.navy}
+                      backgroundColor={COLORS.surfaceAlt}
+                      fontSize={16}
+                      fallbackStyle={styles.exprText}
+                    />
                   </View>
+                  <DiagramCard
+                    diagramUrl={item.diagramUrl}
+                    caption={item.diagramCaption}
+                  />
                   <Text style={styles.note}>{item.note}</Text>
                 </>
               )}

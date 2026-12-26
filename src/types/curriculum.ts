@@ -18,6 +18,9 @@ export interface WorkedExample {
   id: string;
   title: string;
   problem: string;
+  latex?: string;
+  diagramUrl?: string;
+  diagramCaption?: string;
   steps: string[];
   finalAnswer: string;
   isPro?: boolean;
@@ -28,11 +31,20 @@ export interface QuizQuestion {
   topicId: string;
   syllabusId: SyllabusId;
   prompt: string;
+  latex?: string;
+  diagramUrl?: string;
+  diagramCaption?: string;
   options: string[];
   correctIndex: number;
   quickHint: string;
   detailedSolution: string[]; // Step-by-step examiner working (Pro feature)
   difficulty: 'core' | 'exam';
+}
+
+export interface TopicKeyFormula {
+  label: string;
+  expression: string;
+  latex?: string;
 }
 
 export interface Topic {
@@ -44,8 +56,11 @@ export interface Topic {
   subtitle: string;
   estimatedMinutes: number;
   isPro: boolean;
+  latex?: string;
+  diagramUrl?: string;
+  diagramCaption?: string;
   summaryPoints: string[];
-  keyFormulas: { label: string; expression: string }[];
+  keyFormulas: TopicKeyFormula[];
   workedExamples: WorkedExample[];
 }
 
@@ -55,6 +70,9 @@ export interface FormulaItem {
   category: 'Algebra' | 'Geometry' | 'Trigonometry' | 'Calculus' | 'Mechanics & Stats';
   title: string;
   expression: string;
+  latex?: string;
+  diagramUrl?: string;
+  diagramCaption?: string;
   note: string;
   isPro: boolean;
 }

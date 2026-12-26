@@ -19,15 +19,28 @@ export const TOPICS: Topic[] = [
       'For equations that do not factorise into integers, use completing the square or the quadratic formula.',
     ],
     keyFormulas: [
-      { label: 'Standard Form', expression: 'ax² + bx + c = 0' },
-      { label: 'Quadratic Formula', expression: 'x = [ -b ± √(b² − 4ac) ] / 2a' },
-      { label: 'Perfect Square', expression: 'x² + bx + (b/2)² = (x + b/2)²' },
+      {
+        label: 'Standard Form',
+        expression: 'ax² + bx + c = 0',
+        latex: 'ax^2 + bx + c = 0',
+      },
+      {
+        label: 'Quadratic Formula',
+        expression: 'x = [ -b ± √(b² − 4ac) ] / 2a',
+        latex: 'x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}',
+      },
+      {
+        label: 'Perfect Square',
+        expression: 'x² + bx + (b/2)² = (x + b/2)²',
+        latex: 'x^2 + bx + \\left(\\frac{b}{2}\\right)^2 = \\left(x + \\frac{b}{2}\\right)^2',
+      },
     ],
     workedExamples: [
       {
         id: 'sl_q_ex1',
         title: 'Solving by Factorisation (O/L Part I)',
         problem: 'Solve the equation x² − 5x + 6 = 0.',
+        latex: 'x^2 - 5x + 6 = 0',
         steps: [
           'Find two numbers that multiply to +6 and add to −5: they are −2 and −3.',
           'Rewrite as (x − 2)(x − 3) = 0.',
@@ -39,6 +52,7 @@ export const TOPICS: Topic[] = [
         id: 'sl_q_ex2',
         title: 'Completing the Square (O/L Part II)',
         problem: 'Solve x² + 6x − 7 = 0 by completing the square.',
+        latex: 'x^2 + 6x - 7 = 0',
         steps: [
           'Move the constant term: x² + 6x = 7.',
           'Add (6/2)² = 9 to both sides: x² + 6x + 9 = 16.',
@@ -66,9 +80,20 @@ export const TOPICS: Topic[] = [
       'The angle in a semicircle is always a right angle (90°).',
     ],
     keyFormulas: [
-      { label: 'Centre Angle Theorem', expression: '∠Centre = 2 × ∠Circumference' },
-      { label: 'Cyclic Quadrilateral', expression: '∠A + ∠C = 180°' },
-      { label: 'Exterior Angle of Cyclic Quad', expression: 'Exterior ∠ = Interior Opposite ∠' },
+      {
+        label: 'Centre Angle Theorem',
+        expression: '∠Centre = 2 × ∠Circumference',
+        latex: '\\angle\\text{Centre} = 2 \\times \\angle\\text{Circumference}',
+      },
+      {
+        label: 'Cyclic Quadrilateral',
+        expression: '∠A + ∠C = 180°',
+        latex: '\\angle A + \\angle C = 180^\\circ',
+      },
+      {
+        label: 'Exterior Angle of Cyclic Quad',
+        expression: 'Exterior ∠ = Interior Opposite ∠',
+      },
     ],
     workedExamples: [
       {
@@ -100,9 +125,21 @@ export const TOPICS: Topic[] = [
       'Three-figure bearings are measured clockwise from North (e.g., 045°, 210°).',
     ],
     keyFormulas: [
-      { label: 'Sine Ratio', expression: 'sin θ = Opposite / Hypotenuse' },
-      { label: 'Cosine Ratio', expression: 'cos θ = Adjacent / Hypotenuse' },
-      { label: 'Tangent Ratio', expression: 'tan θ = Opposite / Adjacent' },
+      {
+        label: 'Sine Ratio',
+        expression: 'sin θ = Opposite / Hypotenuse',
+        latex: '\\sin \\theta = \\frac{\\text{Opposite}}{\\text{Hypotenuse}}',
+      },
+      {
+        label: 'Cosine Ratio',
+        expression: 'cos θ = Adjacent / Hypotenuse',
+        latex: '\\cos \\theta = \\frac{\\text{Adjacent}}{\\text{Hypotenuse}}',
+      },
+      {
+        label: 'Tangent Ratio',
+        expression: 'tan θ = Opposite / Adjacent',
+        latex: '\\tan \\theta = \\frac{\\text{Opposite}}{\\text{Adjacent}}',
+      },
     ],
     workedExamples: [
       {
@@ -134,15 +171,28 @@ export const TOPICS: Topic[] = [
       'Chain, product, and quotient rules handle composite and rational functions in A/L Part B questions.',
     ],
     keyFormulas: [
-      { label: 'Power Rule', expression: 'd/dx (xⁿ) = n·xⁿ⁻¹' },
-      { label: 'Product Rule', expression: 'd/dx (uv) = u(dv/dx) + v(du/dx)' },
-      { label: 'Stationary Condition', expression: 'dy/dx = 0' },
+      {
+        label: 'Power Rule',
+        expression: 'd/dx (xⁿ) = n·xⁿ⁻¹',
+        latex: '\\frac{d}{dx}(x^n) = n x^{n-1}',
+      },
+      {
+        label: 'Product Rule',
+        expression: 'd/dx (uv) = u(dv/dx) + v(du/dx)',
+        latex: '\\frac{d}{dx}(uv) = u\\frac{dv}{dx} + v\\frac{du}{dx}',
+      },
+      {
+        label: 'Stationary Condition',
+        expression: 'dy/dx = 0',
+        latex: '\\frac{dy}{dx} = 0',
+      },
     ],
     workedExamples: [
       {
         id: 'sl_al_c_ex1',
         title: 'Classifying Stationary Points (A/L Combined Pure)',
         problem: 'Find and classify the stationary points of y = x³ − 3x² − 9x + 5.',
+        latex: 'y = x^3 - 3x^2 - 9x + 5',
         steps: [
           'Differentiate: dy/dx = 3x² − 6x − 9 = 3(x² − 2x − 3) = 3(x − 3)(x + 1).',
           'Set dy/dx = 0 to get x = 3 and x = −1.',
@@ -169,9 +219,17 @@ export const TOPICS: Topic[] = [
       'For projectiles, horizontal velocity u cos α stays constant while vertical motion experiences −g.',
     ],
     keyFormulas: [
-      { label: 'Velocity-Time', expression: 'v = u + at' },
-      { label: 'Displacement-Time', expression: 's = ut + ½at²' },
-      { label: 'Velocity-Displacement', expression: 'v² = u² + 2as' },
+      { label: 'Velocity-Time', expression: 'v = u + at', latex: 'v = u + at' },
+      {
+        label: 'Displacement-Time',
+        expression: 's = ut + ½at²',
+        latex: 's = ut + \\frac{1}{2}at^2',
+      },
+      {
+        label: 'Velocity-Displacement',
+        expression: 'v² = u² + 2as',
+        latex: 'v^2 = u^2 + 2as',
+      },
     ],
     workedExamples: [
       {
@@ -207,9 +265,21 @@ export const TOPICS: Topic[] = [
       'Perpendicular lines have negative reciprocal gradients (m₁ × m₂ = −1).',
     ],
     keyFormulas: [
-      { label: 'Gradient', expression: 'm = (y₂ − y₁) / (x₂ − x₁)' },
-      { label: 'Midpoint', expression: 'M = ( (x₁ + x₂)/2 , (y₁ + y₂)/2 )' },
-      { label: 'Distance', expression: 'd = √[ (x₂ − x₁)² + (y₂ − y₁)² ]' },
+      {
+        label: 'Gradient',
+        expression: 'm = (y₂ − y₁) / (x₂ − x₁)',
+        latex: 'm = \\frac{y_2 - y_1}{x_2 - x_1}',
+      },
+      {
+        label: 'Midpoint',
+        expression: 'M = ( (x₁ + x₂)/2 , (y₁ + y₂)/2 )',
+        latex: 'M = \\left(\\frac{x_1 + x_2}{2},\\; \\frac{y_1 + y_2}{2}\\right)',
+      },
+      {
+        label: 'Distance',
+        expression: 'd = √[ (x₂ − x₁)² + (y₂ − y₁)² ]',
+        latex: 'd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}',
+      },
     ],
     workedExamples: [
       {
@@ -240,9 +310,21 @@ export const TOPICS: Topic[] = [
       'Watch unit conversions: 1 m² = 10,000 cm² and 1 litre = 1,000 cm³.',
     ],
     keyFormulas: [
-      { label: 'Arc Length', expression: 'L = (θ / 360) × 2πr' },
-      { label: 'Sector Area', expression: 'A = (θ / 360) × πr²' },
-      { label: 'Cone Volume', expression: 'V = ⅓πr²h' },
+      {
+        label: 'Arc Length',
+        expression: 'L = (θ / 360) × 2πr',
+        latex: 'L = \\frac{\\theta}{360^\\circ} \\times 2\\pi r',
+      },
+      {
+        label: 'Sector Area',
+        expression: 'A = (θ / 360) × πr²',
+        latex: 'A = \\frac{\\theta}{360^\\circ} \\times \\pi r^2',
+      },
+      {
+        label: 'Cone Volume',
+        expression: 'V = ⅓πr²h',
+        latex: 'V = \\frac{1}{3}\\pi r^2 h',
+      },
     ],
     workedExamples: [
       {
@@ -273,15 +355,24 @@ export const TOPICS: Topic[] = [
       'A function f(x) has an inverse f⁻¹(x) only if it is one-to-one on its given domain.',
     ],
     keyFormulas: [
-      { label: 'Discriminant', expression: 'Δ = b² − 4ac' },
-      { label: 'Tangent Condition', expression: 'b² − 4ac = 0' },
-      { label: 'Composite Function', expression: 'fg(x) = f(g(x))' },
+      { label: 'Discriminant', expression: 'Δ = b² − 4ac', latex: '\\Delta = b^2 - 4ac' },
+      {
+        label: 'Tangent Condition',
+        expression: 'b² − 4ac = 0',
+        latex: 'b^2 - 4ac = 0',
+      },
+      {
+        label: 'Composite Function',
+        expression: 'fg(x) = f(g(x))',
+        latex: 'fg(x) = f(g(x))',
+      },
     ],
     workedExamples: [
       {
         id: 'caie_al_d_ex1',
         title: 'Equal Roots Parameter Question (9709 P1)',
         problem: 'Find the values of k for which 2x² + kx + 8 = 0 has two equal real roots.',
+        latex: '2x^2 + kx + 8 = 0',
         steps: [
           'Identify coefficients: a = 2, b = k, c = 8.',
           'For equal roots, set discriminant b² − 4ac = 0.',
@@ -306,15 +397,28 @@ export const TOPICS: Topic[] = [
       'For regions below the x-axis, the definite integral is negative—take the absolute value for geometric area.',
     ],
     keyFormulas: [
-      { label: 'Power Integration', expression: '∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C' },
-      { label: 'Area Under Curve', expression: 'Area = ∫[a → b] y dx' },
-      { label: 'Volume (x-axis)', expression: 'V = π ∫[a → b] y² dx' },
+      {
+        label: 'Power Integration',
+        expression: '∫ xⁿ dx = xⁿ⁺¹ / (n + 1) + C',
+        latex: '\\int x^n\\,dx = \\frac{x^{n+1}}{n + 1} + C',
+      },
+      {
+        label: 'Area Under Curve',
+        expression: 'Area = ∫[a → b] y dx',
+        latex: '\\text{Area} = \\int_a^b y\\,dx',
+      },
+      {
+        label: 'Volume (x-axis)',
+        expression: 'V = π ∫[a → b] y² dx',
+        latex: 'V = \\pi \\int_a^b y^2\\,dx',
+      },
     ],
     workedExamples: [
       {
         id: 'caie_al_i_ex1',
         title: 'Evaluating a Definite Integral',
         problem: 'Evaluate ∫[1 → 3] (3x² + 2) dx.',
+        latex: '\\int_1^3 (3x^2 + 2)\\,dx',
         steps: [
           'Integrate term-by-term: [ x³ + 2x ] from x = 1 to x = 3.',
           'Evaluate upper limit (x = 3): 3³ + 2(3) = 27 + 6 = 33.',
@@ -344,9 +448,17 @@ export const TOPICS: Topic[] = [
       'The sum of the first n terms is given on the Edexcel 4MA1 formula sheet: Sₙ = (n/2)[2a + (n − 1)d].',
     ],
     keyFormulas: [
-      { label: 'nth Term', expression: 'uₙ = a + (n − 1)d' },
-      { label: 'Sum of n Terms', expression: 'Sₙ = (n / 2)[ 2a + (n − 1)d ]' },
-      { label: 'Sum with Last Term', expression: 'Sₙ = (n / 2)(a + l)' },
+      { label: 'nth Term', expression: 'uₙ = a + (n − 1)d', latex: 'u_n = a + (n - 1)d' },
+      {
+        label: 'Sum of n Terms',
+        expression: 'Sₙ = (n / 2)[ 2a + (n − 1)d ]',
+        latex: 'S_n = \\frac{n}{2}\\left[2a + (n - 1)d\\right]',
+      },
+      {
+        label: 'Sum with Last Term',
+        expression: 'Sₙ = (n / 2)(a + l)',
+        latex: 'S_n = \\frac{n}{2}(a + l)',
+      },
     ],
     workedExamples: [
       {
@@ -377,9 +489,21 @@ export const TOPICS: Topic[] = [
       'Triangle area ½ab sin C always requires the angle C squeezed directly between sides a and b.',
     ],
     keyFormulas: [
-      { label: 'Sine Rule', expression: 'a / sin A = b / sin B = c / sin C' },
-      { label: 'Cosine Rule', expression: 'a² = b² + c² − 2bc cos A' },
-      { label: 'Triangle Area', expression: 'Area = ½ ab sin C' },
+      {
+        label: 'Sine Rule',
+        expression: 'a / sin A = b / sin B = c / sin C',
+        latex: '\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}',
+      },
+      {
+        label: 'Cosine Rule',
+        expression: 'a² = b² + c² − 2bc cos A',
+        latex: 'a^2 = b^2 + c^2 - 2bc \\cos A',
+      },
+      {
+        label: 'Triangle Area',
+        expression: 'Area = ½ ab sin C',
+        latex: '\\text{Area} = \\frac{1}{2} ab \\sin C',
+      },
     ],
     workedExamples: [
       {
@@ -411,15 +535,28 @@ export const TOPICS: Topic[] = [
       'Combine logs into a single logarithm before converting to exponential form.',
     ],
     keyFormulas: [
-      { label: 'Product Law', expression: 'logₐ(xy) = logₐ x + logₐ y' },
-      { label: 'Quotient Law', expression: 'logₐ(x/y) = logₐ x − logₐ y' },
-      { label: 'Power Law', expression: 'logₐ(xⁿ) = n · logₐ x' },
+      {
+        label: 'Product Law',
+        expression: 'logₐ(xy) = logₐ x + logₐ y',
+        latex: '\\log_a(xy) = \\log_a x + \\log_a y',
+      },
+      {
+        label: 'Quotient Law',
+        expression: 'logₐ(x/y) = logₐ x − logₐ y',
+        latex: '\\log_a\\!\\left(\\frac{x}{y}\\right) = \\log_a x - \\log_a y',
+      },
+      {
+        label: 'Power Law',
+        expression: 'logₐ(xⁿ) = n · logₐ x',
+        latex: '\\log_a(x^n) = n \\log_a x',
+      },
     ],
     workedExamples: [
       {
         id: 'edx_l_ex1',
         title: 'Solving a Log Equation (Edexcel IAL P2)',
         problem: 'Solve log₂(x) + log₂(x − 2) = 3.',
+        latex: '\\log_2(x) + \\log_2(x - 2) = 3',
         steps: [
           'Apply the product law: log₂[ x(x − 2) ] = 3.',
           'Convert to index form: x(x − 2) = 2³ = 8.',
@@ -445,9 +582,17 @@ export const TOPICS: Topic[] = [
       'Use g = 9.8 m/s² for Edexcel Mechanics M1 unless told otherwise.',
     ],
     keyFormulas: [
-      { label: "Newton's 2nd Law", expression: 'F_net = m · a' },
-      { label: 'Weight', expression: 'W = m · g (g = 9.8 m/s²)' },
-      { label: 'Pulley Acceleration', expression: 'a = [ (m₂ − m₁) / (m₂ + m₁) ] · g' },
+      { label: "Newton's 2nd Law", expression: 'F_net = m · a', latex: 'F_{\\text{net}} = ma' },
+      {
+        label: 'Weight',
+        expression: 'W = m · g (g = 9.8 m/s²)',
+        latex: 'W = mg \\quad (g = 9.8\\text{ m s}^{-2})',
+      },
+      {
+        label: 'Pulley Acceleration',
+        expression: 'a = [ (m₂ − m₁) / (m₂ + m₁) ] · g',
+        latex: 'a = \\frac{m_2 - m_1}{m_2 + m_1}\\,g',
+      },
     ],
     workedExamples: [
       {
