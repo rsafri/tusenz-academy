@@ -12,6 +12,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
 import { FREE_TIER_LIMITS } from '../billing/featureConfig';
 import { ProBadge } from '../components/ProBadge';
+import { isCatalogItemEnabled } from '../config/catalog';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
 import { TOPICS } from '../data/topics';
 import { useProgress } from '../storage/ProgressContext';
@@ -33,8 +34,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onOpenTopic }) => 
   } = useEntitlement();
   const { progress, streakDays, resetProgress } = useProgress();
 
-  const bookmarkedTopics = TOPICS.filter((t) =>
-    progress.bookmarkedTopicIds.includes(t.id)
+  const bookmarkedTopics = TOPICS.filter(
+    (t) => isCatalogItemEnabled(t) && progress.bookmarkedTopicIds.includes(t.id)
   );
 
   const avgScorePct =

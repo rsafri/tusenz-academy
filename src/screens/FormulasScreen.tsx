@@ -9,17 +9,21 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
+import { MediumFilter, SubjectSelector } from '../components/CatalogFilters';
 import { DiagramCard } from '../components/DiagramCard';
 import { MathView } from '../components/MathView';
 import { ProBadge } from '../components/ProBadge';
 import { SyllabusSwitcher } from '../components/SyllabusSwitcher';
+import {
+  getEnabledSubjects,
+  isCatalogItemEnabled,
+} from '../config/catalog';
 import { FORMULAS } from '../data/formulas';
 import { useProgress } from '../storage/ProgressContext';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
-import { FormulaItem } from '../types/curriculum';
+import { FormulaItem, MediumId, SubjectId } from '../types/curriculum';
 
-const CATEGORIES: ('All' | FormulaItem['category'])[] = [
-  'All',
+const ALL_CATEGORIES: FormulaItem['category'][] = [
   'Algebra',
   'Geometry',
   'Trigonometry',
@@ -30,14 +34,39 @@ const CATEGORIES: ('All' | FormulaItem['category'])[] = [
 export const FormulasScreen: React.FC = () => {
   const { canUseFeature, openPaywall } = useEntitlement();
   const { progress, setPreferredSyllabus } = useProgress();
+  const defaultSubject: SubjectId = getEnabledSubjects()[0]?.id ?? 'maths';
+  const [selectedSubject, setSelectedSubject] =
+    useState<SubjectId>(defaultSubject);
+  const [mediumFilter, setMediumFilter] = useState<'all' | MediumId>('all');
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<'All' | FormulaItem['category']>('All');
 
+  const enabledFormulasForSyllabus = useMemo(
+    () =>
+      FORMULAS.filter(
+        (item) =>
+          isCatalogItemEnabled(item) &&
+          item.subjectId === selectedSubject &&
+          item.syllabusIds.includes(progress.preferredSyllabus)
+      ),
+    [progress.preferredSyllabus, selectedSubject]
+  );
+
+  const availableCategories = useMemo<('All' | FormulaItem['category'])[]>(() => {
+    const present = new Set(enabledFormulasForSyllabus.map((f) => f.category));
+    return ['All', ...ALL_CATEGORIES.filter((cat) => present.has(cat))];
+  }, [enabledFormulasForSyllabus]);
+
+  const activeCategory: 'All' | FormulaItem['category'] =
+    availableCategories.includes(category) ? category : 'All';
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return FORMULAS.filter((item) => {
-      if (!item.syllabusIds.includes(progress.preferredSyllabus)) return false;
-      if (category !== 'All' && item.category !== category) return false;
+    return enabledFormulasForSyllabus.filter((item) => {
+      if (mediumFilter !== 'all' && item.medium !== mediumFilter) return false;
+      if (activeCategory !== 'All' && item.category !== activeCategory) {
+        return false;
+      }
       if (!q) return true;
       return (
         item.title.toLowerCase().includes(q) ||
@@ -45,7 +74,7 @@ export const FormulasScreen: React.FC = () => {
         item.note.toLowerCase().includes(q)
       );
     });
-  }, [progress.preferredSyllabus, category, query]);
+  }, [enabledFormulasForSyllabus, mediumFilter, activeCategory, query]);
 
   return (
     <ScrollView
@@ -60,17 +89,24 @@ export const FormulasScreen: React.FC = () => {
         </Text>
       </View>
 
+      <SubjectSelector
+        selected={selectedSubject}
+        onSelect={setSelectedSubject}
+      />
+
       <SyllabusSwitcher
         selected={progress.preferredSyllabus}
         onSelect={setPreferredSyllabus}
       />
+
+      <MediumFilter selected={mediumFilter} onSelect={setMediumFilter} />
 
       <View style={styles.searchBar}>
         <Ionicons name="search" size={18} color={COLORS.textMuted} />
         <TextInput
           value={query}
           onChangeText={setQuery}
-          placeholder="Search formulas (e.g. quadratic, cosine, binomial)…"
+          placeholder="Search formulas (e.g. quadratic, cosine, cone)…"
           placeholderTextColor={COLORS.textMuted}
           style={styles.searchInput}
         />
@@ -86,8 +122,8 @@ export const FormulasScreen: React.FC = () => {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.categoryRow}
       >
-        {CATEGORIES.map((cat) => {
-          const active = cat === category;
+        {availableCategories.map((cat) => {
+          const active = cat === activeCategory;
           return (
             <Pressable
               key={cat}
@@ -122,7 +158,7 @@ export const FormulasScreen: React.FC = () => {
                 <View style={styles.lockedExpr}>
                   <Ionicons name="lock-closed" size={15} color={COLORS.amber} />
                   <Text style={styles.lockedExprText}>
-                    Tap to unlock Advanced A/L & IAL Formula Pack
+                    Tap to unlock Tusenz Pro Formula Pack
                   </Text>
                 </View>
               ) : (
@@ -151,7 +187,7 @@ export const FormulasScreen: React.FC = () => {
         {filtered.length === 0 ? (
           <View style={styles.emptyBox}>
             <Text style={styles.emptyText}>
-              No matching formulas found. Try clearing your search filter.
+              No matching formulas found. Try clearing your search or medium filter.
             </Text>
           </View>
         ) : null}

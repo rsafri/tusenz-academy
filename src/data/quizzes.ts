@@ -7,7 +7,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_sl_1',
     topicId: 'sl_ol_quadratics',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'local_sl',
+    medium: 'en',
     prompt: 'What are the roots of the quadratic equation:',
     latex: 'x^2 - 7x + 12 = 0',
     options: ['x = 3 or x = 4', 'x = −3 or x = −4', 'x = 2 or x = 6', 'x = 1 or x = 12'],
@@ -23,7 +26,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_sl_2',
     topicId: 'sl_ol_circles',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'local_sl',
+    medium: 'en',
     prompt:
       'In a cyclic quadrilateral PQRS, ∠P = 74°. What is the value of the opposite angle ∠R?',
     options: ['74°', '106°', '148°', '90°'],
@@ -39,7 +45,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_sl_3',
     topicId: 'sl_ol_trig',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'local_sl',
+    medium: 'en',
     prompt:
       'In a right-angled triangle, the side opposite angle θ is 6 cm and the adjacent side is 6 cm. What is θ?',
     options: ['30°', '45°', '60°', '90°'],
@@ -54,7 +63,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_sl_4',
     topicId: 'sl_al_calculus',
+    subjectId: 'maths',
+    levelId: 'local_al',
     syllabusId: 'local_sl',
+    medium: 'en',
     prompt: 'Evaluate the derivative at x = 2 for:',
     latex: 'y = 4x^3 - 5x + 9, \\quad \\left.\\frac{dy}{dx}\\right|_{x=2} = \\;?',
     options: ['38', '43', '48', '52'],
@@ -69,7 +81,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_sl_5',
     topicId: 'sl_al_kinematics',
+    subjectId: 'maths',
+    levelId: 'local_al',
     syllabusId: 'local_sl',
+    medium: 'en',
     prompt:
       'A car starts from rest and accelerates uniformly at 3 m/s² for 4 s. What distance does it travel?',
     options: ['12 m', '18 m', '24 m', '48 m'],
@@ -88,7 +103,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_caie_1',
     topicId: 'caie_igcse_lines',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'cambridge',
+    medium: 'en',
     prompt: 'Line L has equation y = 3x − 4. What is the gradient of a line perpendicular to L?',
     latex: 'L: \\; y = 3x - 4',
     options: ['3', '−3', '1/3', '−1/3'],
@@ -103,7 +121,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_caie_2',
     topicId: 'caie_igcse_mensuration',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'cambridge',
+    medium: 'en',
     prompt: 'What is the arc length of a quarter-circle (90°) with radius 8 cm in terms of π?',
     options: ['2π cm', '4π cm', '8π cm', '16π cm'],
     correctIndex: 1,
@@ -117,7 +138,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_caie_3',
     topicId: 'caie_al_discriminant',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'cambridge',
+    medium: 'en',
     prompt: 'For which value of c does the equation below have exactly one repeated real root?',
     latex: 'x^2 - 6x + c = 0',
     options: ['c = 3', 'c = 6', 'c = 9', 'c = 12'],
@@ -133,7 +157,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_caie_4',
     topicId: 'caie_al_integration',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'cambridge',
+    medium: 'en',
     prompt: 'Evaluate the definite integral:',
     latex: '\\int_0^2 3x^2\\,dx',
     options: ['4', '6', '8', '12'],
@@ -152,7 +179,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_edx_1',
     topicId: 'edexcel_igcse_sequences',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'edexcel',
+    medium: 'en',
     prompt: 'An arithmetic sequence has first term a = 7 and common difference d = 3. What is the 10th term?',
     options: ['30', '34', '37', '40'],
     correctIndex: 1,
@@ -166,7 +196,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_edx_2',
     topicId: 'edexcel_igcse_trig_rules',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'edexcel',
+    medium: 'en',
     prompt: 'A triangle has sides 6 cm and 10 cm with an included angle of 30°. What is its area?',
     options: ['15 cm²', '30 cm²', '60 cm²', '26 cm²'],
     correctIndex: 0,
@@ -180,7 +213,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_edx_3',
     topicId: 'edexcel_ial_logs',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'edexcel',
+    medium: 'en',
     prompt: 'Find the exact value of:',
     latex: '\\log_3(81)',
     options: ['3', '4', '9', '27'],
@@ -194,7 +230,10 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   {
     id: 'q_edx_4',
     topicId: 'edexcel_ial_m1',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'edexcel',
+    medium: 'en',
     prompt:
       'A resultant horizontal force of 18 N acts on a 4.5 kg box on a smooth table. What is its acceleration?',
     options: ['2 m/s²', '3 m/s²', '4 m/s²', '81 m/s²'],

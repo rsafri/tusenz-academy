@@ -5,6 +5,18 @@ import {
   FREE_TIER_LIMITS,
   hasFeatureAccess,
 } from '../src/billing/featureConfig';
+import {
+  getEnabledLevels,
+  getEnabledMediums,
+  getEnabledSubjects,
+  getEnabledSyllabuses,
+  isCatalogItemEnabled,
+  LEVELS,
+  MEDIUMS,
+  shouldShowSubjectSelector,
+  SUBJECTS,
+  SYLLABUS_CATALOG,
+} from '../src/config/catalog';
 import { FORMULAS } from '../src/data/formulas';
 import { QUIZ_QUESTIONS } from '../src/data/quizzes';
 import { SYLLABUSES } from '../src/data/syllabuses';
@@ -34,6 +46,66 @@ runTest('Free vs Pro feature gating rules', () => {
   assert(DEFAULT_OFFERINGS.length >= 3, 'Expected at least 3 Pro plan offerings');
 });
 
+runTest('Scalable catalog config defaults and dynamic visibility', () => {
+  const enabledSubjects = getEnabledSubjects().map((s) => s.id);
+  assert(
+    enabledSubjects.join(',') === 'maths',
+    'Expected only maths enabled by default'
+  );
+  assert(
+    shouldShowSubjectSelector() === false,
+    'Subject selector should auto-hide when only 1 subject is enabled'
+  );
+  assert(
+    SUBJECTS.some((s) => s.id === 'it' && !s.enabled) &&
+      SUBJECTS.some((s) => s.id === 'science' && !s.enabled),
+    'Expected it and science defined with enabled: false'
+  );
+
+  const enabledLevels = getEnabledLevels().map((l) => l.id);
+  assert(
+    enabledLevels.join(',') === 'lower_secondary,ol_igcse',
+    'Expected lower_secondary and ol_igcse enabled by default'
+  );
+  assert(
+    LEVELS.some((l) => l.id === 'ias_ial' && !l.enabled) &&
+      LEVELS.some((l) => l.id === 'local_al' && !l.enabled),
+    'Expected ias_ial and local_al defined with enabled: false'
+  );
+
+  assert(
+    getEnabledSyllabuses()
+      .map((s) => s.id)
+      .join(',') === 'local_sl,cambridge,edexcel',
+    'Expected all three syllabuses enabled'
+  );
+  assert(
+    getEnabledMediums()
+      .map((m) => m.id)
+      .join(',') === 'en,ta,si',
+    'Expected en, ta, and si mediums enabled'
+  );
+
+  // Disabled A/L items should remain in data files but be hidden by isCatalogItemEnabled
+  const alTopics = TOPICS.filter(
+    (t) => t.levelId === 'local_al' || t.levelId === 'ias_ial'
+  );
+  assert(alTopics.length >= 6, 'Expected existing A/L topics preserved in data');
+  assert(
+    alTopics.every((t) => !isCatalogItemEnabled(t)),
+    'A/L topics must stay hidden while A/L levels have enabled: false'
+  );
+
+  const alFormulas = FORMULAS.filter(
+    (f) => f.levelId === 'local_al' || f.levelId === 'ias_ial'
+  );
+  assert(alFormulas.length >= 6, 'Expected existing A/L formulas preserved in data');
+  assert(
+    alFormulas.every((f) => !isCatalogItemEnabled(f)),
+    'A/L formulas must stay hidden while A/L levels have enabled: false'
+  );
+});
+
 runTest('Local (SL), Cambridge & Edexcel curriculum & quiz integrity', () => {
   const syllabusIds = SYLLABUSES.map((s) => s.id);
   assert(
@@ -41,7 +113,25 @@ runTest('Local (SL), Cambridge & Edexcel curriculum & quiz integrity', () => {
     'Expected local_sl, cambridge, and edexcel syllabuses'
   );
 
-  const topicIdSet = new Set(TOPICS.map((t) => t.id));
+  const subjectIds = new Set(SUBJECTS.map((s) => s.id));
+  const levelIds = new Set(LEVELS.map((l) => l.id));
+  const mediumIds = new Set(MEDIUMS.map((m) => m.id));
+  const catalogSyllabusIds = new Set(SYLLABUS_CATALOG.map((s) => s.id));
+
+  const topicById = new Map(TOPICS.map((t) => [t.id, t]));
+
+  for (const topic of TOPICS) {
+    assert(subjectIds.has(topic.subjectId), `Topic ${topic.id} invalid subjectId`);
+    assert(levelIds.has(topic.levelId), `Topic ${topic.id} invalid levelId`);
+    assert(catalogSyllabusIds.has(topic.syllabusId), `Topic ${topic.id} invalid syllabusId`);
+    assert(mediumIds.has(topic.medium), `Topic ${topic.id} invalid medium`);
+  }
+
+  for (const formula of FORMULAS) {
+    assert(subjectIds.has(formula.subjectId), `Formula ${formula.id} invalid subjectId`);
+    assert(levelIds.has(formula.levelId), `Formula ${formula.id} invalid levelId`);
+    assert(mediumIds.has(formula.medium), `Formula ${formula.id} invalid medium`);
+  }
 
   for (const id of syllabusIds) {
     const syllTopics = TOPICS.filter((t) => t.syllabusId === id);
@@ -50,19 +140,40 @@ runTest('Local (SL), Cambridge & Edexcel curriculum & quiz integrity', () => {
     assert(freeTopics.length >= 2, `${id} should have >= 2 free topics`);
     assert(proTopics.length >= 2, `${id} should have >= 2 pro topics`);
 
-    const syllFormulas = FORMULAS.filter((f) => f.syllabusIds.includes(id));
-    assert(syllFormulas.some((f) => !f.isPro), `${id} needs free formulas`);
-    assert(syllFormulas.some((f) => f.isPro), `${id} needs pro formulas`);
+    const enabledOlFormulas = FORMULAS.filter(
+      (f) =>
+        isCatalogItemEnabled(f) &&
+        f.levelId === 'ol_igcse' &&
+        f.syllabusIds.includes(id)
+    );
+    assert(
+      enabledOlFormulas.some((f) => !f.isPro),
+      `${id} needs enabled O/L & IGCSE free formulas`
+    );
+    assert(
+      enabledOlFormulas.filter((f) => f.isPro).length >= 3,
+      `${id} needs >= 3 enabled O/L & IGCSE pro formulas`
+    );
 
     const syllQuizzes = QUIZ_QUESTIONS.filter((q) => q.syllabusId === id);
     assert(syllQuizzes.length >= 4, `${id} should have >= 4 quiz questions`);
   }
 
   for (const q of QUIZ_QUESTIONS) {
-    assert(
-      topicIdSet.has(q.topicId),
-      `Quiz ${q.id} references unknown topic ${q.topicId}`
-    );
+    const linkedTopic = topicById.get(q.topicId);
+    assert(linkedTopic, `Quiz ${q.id} references unknown topic ${q.topicId}`);
+    assert(subjectIds.has(q.subjectId), `Quiz ${q.id} invalid subjectId`);
+    assert(levelIds.has(q.levelId), `Quiz ${q.id} invalid levelId`);
+    assert(mediumIds.has(q.medium), `Quiz ${q.id} invalid medium`);
+    if (linkedTopic) {
+      assert(
+        q.subjectId === linkedTopic.subjectId &&
+          q.levelId === linkedTopic.levelId &&
+          q.syllabusId === linkedTopic.syllabusId &&
+          q.medium === linkedTopic.medium,
+        `Quiz ${q.id} metadata should match topic ${linkedTopic.id}`
+      );
+    }
     assert(q.options.length >= 2, `Quiz ${q.id} needs >= 2 options`);
     assert(
       q.correctIndex >= 0 && q.correctIndex < q.options.length,

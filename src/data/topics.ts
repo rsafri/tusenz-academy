@@ -6,7 +6,10 @@ export const TOPICS: Topic[] = [
   // ========================
   {
     id: 'sl_ol_quadratics',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'local_sl',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'GCE O/L • Gr 11',
     title: 'Quadratic Equations',
@@ -66,7 +69,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'sl_ol_circles',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'local_sl',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'GCE O/L • Gr 11',
     title: 'Circle Theorems & Cyclic Quads',
@@ -112,7 +118,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'sl_ol_trig',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'local_sl',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'GCE O/L • Gr 11',
     title: 'Trigonometry & Bearings',
@@ -158,7 +167,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'sl_al_calculus',
+    subjectId: 'maths',
+    levelId: 'local_al',
     syllabusId: 'local_sl',
+    medium: 'en',
     level: 'advanced',
     levelBadge: 'GCE A/L • Pure',
     title: 'Differentiation & Turning Points',
@@ -206,7 +218,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'sl_al_kinematics',
+    subjectId: 'maths',
+    levelId: 'local_al',
     syllabusId: 'local_sl',
+    medium: 'en',
     level: 'advanced',
     levelBadge: 'GCE A/L • Applied',
     title: 'Kinematics & Vertical Motion',
@@ -252,7 +267,10 @@ export const TOPICS: Topic[] = [
   // ========================
   {
     id: 'caie_igcse_lines',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'cambridge',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'IGCSE 0580',
     title: 'Coordinate Geometry & Lines',
@@ -297,7 +315,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'caie_igcse_mensuration',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'cambridge',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'IGCSE 0580',
     title: 'Arcs, Sectors & 3D Solids',
@@ -342,7 +363,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'caie_al_discriminant',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'cambridge',
+    medium: 'en',
     level: 'advanced',
     levelBadge: 'AS 9709 • P1',
     title: 'Discriminant & Functions',
@@ -384,7 +408,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'caie_al_integration',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'cambridge',
+    medium: 'en',
     level: 'advanced',
     levelBadge: 'AS 9709 • P1',
     title: 'Definite Integration & Areas',
@@ -435,7 +462,10 @@ export const TOPICS: Topic[] = [
   // ========================
   {
     id: 'edexcel_igcse_sequences',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'edexcel',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'IGCSE 4MA1',
     title: 'Arithmetic Series & Sequences',
@@ -476,7 +506,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'edexcel_igcse_trig_rules',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
     syllabusId: 'edexcel',
+    medium: 'en',
     level: 'foundation',
     levelBadge: 'IGCSE 4MA1',
     title: 'Sine Rule, Cosine Rule & Area',
@@ -522,7 +555,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'edexcel_ial_logs',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'edexcel',
+    medium: 'en',
     level: 'advanced',
     levelBadge: 'IAL • Pure P2',
     title: 'Logarithms & Exponential Laws',
@@ -569,7 +605,10 @@ export const TOPICS: Topic[] = [
   },
   {
     id: 'edexcel_ial_m1',
+    subjectId: 'maths',
+    levelId: 'ias_ial',
     syllabusId: 'edexcel',
+    medium: 'en',
     level: 'advanced',
     levelBadge: 'IAL • Mechanics M1',
     title: "Newton's Laws & Connected Pulleys",

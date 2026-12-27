@@ -1,6 +1,43 @@
+export type SubjectId = 'maths' | 'it' | 'science';
+
+export type LevelId = 'lower_secondary' | 'ol_igcse' | 'ias_ial' | 'local_al';
+
 export type SyllabusId = 'local_sl' | 'cambridge' | 'edexcel';
 
+export type MediumId = 'en' | 'ta' | 'si';
+
 export type ExamLevel = 'foundation' | 'advanced';
+
+export interface SubjectConfig {
+  id: SubjectId;
+  name: string;
+  shortName: string;
+  description: string;
+  enabled: boolean;
+}
+
+export interface LevelConfig {
+  id: LevelId;
+  name: string;
+  shortName: string;
+  description: string;
+  syllabusIds?: SyllabusId[];
+  enabled: boolean;
+}
+
+export interface SyllabusConfig {
+  id: SyllabusId;
+  name: string;
+  shortName: string;
+  enabled: boolean;
+}
+
+export interface MediumConfig {
+  id: MediumId;
+  label: string;
+  nativeLabel: string;
+  enabled: boolean;
+}
 
 export interface SyllabusInfo {
   id: SyllabusId;
@@ -29,7 +66,10 @@ export interface WorkedExample {
 export interface QuizQuestion {
   id: string;
   topicId: string;
+  subjectId: SubjectId;
+  levelId: LevelId;
   syllabusId: SyllabusId;
+  medium: MediumId;
   prompt: string;
   latex?: string;
   diagramUrl?: string;
@@ -49,7 +89,10 @@ export interface TopicKeyFormula {
 
 export interface Topic {
   id: string;
+  subjectId: SubjectId;
+  levelId: LevelId;
   syllabusId: SyllabusId;
+  medium: MediumId;
   level: ExamLevel;
   levelBadge: string; // e.g., "O/L Grade 11", "IGCSE 0580", "IAL P1"
   title: string;
@@ -66,7 +109,10 @@ export interface Topic {
 
 export interface FormulaItem {
   id: string;
+  subjectId: SubjectId;
+  levelId: LevelId;
   syllabusIds: SyllabusId[];
+  medium: MediumId;
   category: 'Algebra' | 'Geometry' | 'Trigonometry' | 'Calculus' | 'Mechanics & Stats';
   title: string;
   expression: string;

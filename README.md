@@ -44,8 +44,32 @@ All monetization logic is isolated under `src/billing/`:
 3. Complete the SDK calls in `src/billing/revenueCatAdapter.ts`.
 4. Swap `activeBillingProvider` in `src/billing/billingService.ts`.
 
+## Scalable Curriculum Catalog (`src/config/catalog.ts`)
+
+Subjects, academic levels, syllabuses, and study mediums are controlled from a single config file — `src/config/catalog.ts` — using `enabled: boolean` flags so you can expand the app without rewriting screens:
+
+| Config Array | Items & Default State |
+| --- | --- |
+| `SUBJECTS` | `maths` (`enabled: true`), `it` (`enabled: false`), `science` (`enabled: false`) |
+| `LEVELS` | `lower_secondary` — Grades 6–9 (`enabled: true`), `ol_igcse` — O/L & IGCSE (`enabled: true`), `ias_ial` — Cambridge AS/A Level & Edexcel IAS/IAL (`enabled: false`), `local_al` — Sri Lanka GCE A/L (`enabled: false`) |
+| `SYLLABUS_CATALOG` | `local_sl`, `cambridge`, `edexcel` (all `enabled: true`) |
+| `MEDIUMS` | `en` — English, `ta` — Tamil, `si` — Sinhala (all `enabled: true`) |
+
+### How to Enable New Subjects, Levels, or Mediums
+
+1. Open `src/config/catalog.ts` and flip `enabled: false` to `enabled: true` on any entry (for example, `it`, `science`, `ias_ial`, or `local_al`).
+2. **Automatic UI adaptation**:
+   - **Subject selector**: Automatically hidden while only one subject (`maths`) is enabled, and automatically appears on Learn, Formulas, and Practice screens as soon as a second subject is enabled.
+   - **Level filters & A/L content**: Existing A/L & IAL topics, formulas, and quizzes are already tagged with `levelId: 'local_al'` or `'ias_ial'` and stay safely hidden while disabled — flipping `enabled: true` immediately activates them.
+   - **Medium filter**: Learn and Formulas screens dynamically render `All` plus every enabled medium (`English | Tamil | Sinhala`).
+3. To add a brand-new subject, level, or medium ID, add its union member in `src/types/curriculum.ts` and add its entry to `src/config/catalog.ts`.
+
 ## Adding More Lessons & Questions
+
+Tag every item with `subjectId`, `levelId`, `syllabusId` (or `syllabusIds`), and `medium` (`'en' | 'ta' | 'si'`):
 
 - **Topics & Worked Examples**: Add entries to `src/data/topics.ts`
 - **Practice Quizzes**: Add entries to `src/data/quizzes.ts`
-- **Offline Formulas**: Add entries to `src/data/formulas.ts`
+- **Offline Formulas**: Add entries to `src/data/formulas.ts` (include a valid KaTeX `latex` string)
+
+Run `npm run typecheck && npm test` to validate catalog metadata, quiz references, and KaTeX LaTeX rendering.

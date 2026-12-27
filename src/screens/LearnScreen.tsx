@@ -9,13 +9,19 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
+import { MediumFilter, SubjectSelector } from '../components/CatalogFilters';
 import { ProBadge } from '../components/ProBadge';
 import { SyllabusSwitcher } from '../components/SyllabusSwitcher';
+import {
+  getEnabledLevels,
+  getEnabledSubjects,
+  isCatalogItemEnabled,
+} from '../config/catalog';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
 import { TOPICS } from '../data/topics';
 import { useProgress } from '../storage/ProgressContext';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
-import { ExamLevel, Topic } from '../types/curriculum';
+import { LevelId, MediumId, SubjectId, Topic } from '../types/curriculum';
 
 interface LearnScreenProps {
   onOpenTopic: (topic: Topic) => void;
@@ -30,19 +36,44 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({ onOpenTopic }) => {
     toggleBookmark,
   } = useProgress();
 
-  const [levelFilter, setLevelFilter] = useState<'all' | ExamLevel>('all');
+  const defaultSubject: SubjectId = getEnabledSubjects()[0]?.id ?? 'maths';
+  const [selectedSubject, setSelectedSubject] =
+    useState<SubjectId>(defaultSubject);
+  const [levelFilter, setLevelFilter] = useState<'all' | LevelId>('all');
+  const [mediumFilter, setMediumFilter] = useState<'all' | MediumId>('all');
 
   const activeSyllabus = SYLLABUS_BY_ID[progress.preferredSyllabus];
 
-  const syllabusTopics = useMemo(
-    () => TOPICS.filter((t) => t.syllabusId === progress.preferredSyllabus),
+  const enabledLevels = useMemo(
+    () => getEnabledLevels(progress.preferredSyllabus),
     [progress.preferredSyllabus]
   );
 
+  const activeLevelFilter: 'all' | LevelId =
+    levelFilter === 'all' || enabledLevels.some((lvl) => lvl.id === levelFilter)
+      ? levelFilter
+      : 'all';
+
+  const syllabusTopics = useMemo(
+    () =>
+      TOPICS.filter(
+        (t) =>
+          isCatalogItemEnabled(t) &&
+          t.syllabusId === progress.preferredSyllabus &&
+          t.subjectId === selectedSubject
+      ),
+    [progress.preferredSyllabus, selectedSubject]
+  );
+
   const visibleTopics = useMemo(() => {
-    if (levelFilter === 'all') return syllabusTopics;
-    return syllabusTopics.filter((t) => t.level === levelFilter);
-  }, [syllabusTopics, levelFilter]);
+    return syllabusTopics.filter((t) => {
+      if (activeLevelFilter !== 'all' && t.levelId !== activeLevelFilter) {
+        return false;
+      }
+      if (mediumFilter !== 'all' && t.medium !== mediumFilter) return false;
+      return true;
+    });
+  }, [syllabusTopics, activeLevelFilter, mediumFilter]);
 
   const completedInSyllabus = useMemo(
     () =>
@@ -131,6 +162,12 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({ onOpenTopic }) => {
         </View>
       </View>
 
+      {/* Subject Selector (auto-hidden while only 1 subject is enabled) */}
+      <SubjectSelector
+        selected={selectedSubject}
+        onSelect={setSelectedSubject}
+      />
+
       {/* Syllabus Switcher */}
       <View style={styles.section}>
         <Text style={styles.sectionLabel}>Select Syllabus</Text>
@@ -166,37 +203,68 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({ onOpenTopic }) => {
         </View>
       </View>
 
-      {/* Level Filter */}
-      <View style={styles.filterRow}>
-        {(
-          [
-            { key: 'all', label: 'All Levels' },
-            { key: 'foundation', label: activeSyllabus.foundationLabel },
-            { key: 'advanced', label: activeSyllabus.advancedLabel },
-          ] as const
-        ).map((tab) => {
-          const active = levelFilter === tab.key;
-          return (
-            <Pressable
-              key={tab.key}
-              onPress={() => setLevelFilter(tab.key)}
-              style={[styles.filterChip, active && styles.filterChipActive]}
-            >
-              <Text
-                style={[
-                  styles.filterChipText,
-                  active && styles.filterChipTextActive,
-                ]}
-              >
-                {tab.label}
-              </Text>
-            </Pressable>
-          );
-        })}
+      {/* Dynamic Level & Medium Filters */}
+      <View style={styles.filtersGroup}>
+        {enabledLevels.length > 1 ? (
+          <View style={styles.filterRow}>
+            {[
+              { key: 'all' as const, label: 'All Levels' },
+              ...enabledLevels.map((lvl) => ({
+                key: lvl.id,
+                label: lvl.shortName,
+              })),
+            ].map((tab) => {
+              const active = activeLevelFilter === tab.key;
+              return (
+                <Pressable
+                  key={tab.key}
+                  onPress={() => setLevelFilter(tab.key)}
+                  style={[styles.filterChip, active && styles.filterChipActive]}
+                >
+                  <Text
+                    style={[
+                      styles.filterChipText,
+                      active && styles.filterChipTextActive,
+                    ]}
+                  >
+                    {tab.label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </View>
+        ) : null}
+
+        <MediumFilter selected={mediumFilter} onSelect={setMediumFilter} />
       </View>
 
       {/* Topics List */}
       <View style={styles.topicList}>
+        {visibleTopics.length === 0 ? (
+          <View style={styles.emptyCard}>
+            <Ionicons
+              name="book-outline"
+              size={24}
+              color={COLORS.textMuted}
+            />
+            <Text style={styles.emptyTitle}>No units in this filter yet</Text>
+            <Text style={styles.emptySub}>
+              Lessons for this level or medium are coming soon. Switch back to
+              view available units.
+            </Text>
+            {activeLevelFilter !== 'all' || mediumFilter !== 'all' ? (
+              <Pressable
+                onPress={() => {
+                  setLevelFilter('all');
+                  setMediumFilter('all');
+                }}
+                style={styles.resetFilterBtn}
+              >
+                <Text style={styles.resetFilterText}>Show All Units</Text>
+              </Pressable>
+            ) : null}
+          </View>
+        ) : null}
         {visibleTopics.map((topic) => {
           const isCompleted = progress.completedTopicIds.includes(topic.id);
           const isBookmarked = progress.bookmarkedTopicIds.includes(topic.id);
@@ -468,6 +536,9 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
     lineHeight: 18,
   },
+  filtersGroup: {
+    gap: SPACING.sm + 2,
+  },
   filterRow: {
     flexDirection: 'row',
     gap: SPACING.sm,
@@ -495,6 +566,38 @@ const styles = StyleSheet.create({
   },
   topicList: {
     gap: SPACING.md,
+  },
+  emptyCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.lg,
+    padding: SPACING.xl,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  emptyTitle: {
+    fontSize: 15,
+    fontWeight: '800',
+    color: COLORS.text,
+  },
+  emptySub: {
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+    lineHeight: 19,
+  },
+  resetFilterBtn: {
+    marginTop: SPACING.xs,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.tealSoft,
+  },
+  resetFilterText: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: COLORS.tealDark,
   },
   topicCard: {
     backgroundColor: COLORS.surface,

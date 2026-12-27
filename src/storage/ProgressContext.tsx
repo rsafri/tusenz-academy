@@ -9,12 +9,15 @@ import React, {
 } from 'react';
 import { FREE_TIER_LIMITS } from '../billing/featureConfig';
 import { useEntitlement } from '../billing/EntitlementContext';
+import { getEnabledSyllabuses, isSyllabusEnabled } from '../config/catalog';
 import { QuizAttempt, SyllabusId, UserProgressState } from '../types/curriculum';
 
 const PROGRESS_STORAGE_KEY = '@tusenz_academy/progress_v1';
 
+const DEFAULT_SYLLABUS: SyllabusId = getEnabledSyllabuses()[0]?.id ?? 'local_sl';
+
 const DEFAULT_PROGRESS: UserProgressState = {
-  preferredSyllabus: 'local_sl',
+  preferredSyllabus: DEFAULT_SYLLABUS,
   completedTopicIds: [],
   bookmarkedTopicIds: [],
   quizAttempts: [],
@@ -81,8 +84,12 @@ export const ProgressProvider: React.FC<{ children: React.ReactNode }> = ({
         const raw = await AsyncStorage.getItem(PROGRESS_STORAGE_KEY);
         if (raw && mounted) {
           const parsed = JSON.parse(raw) as Partial<UserProgressState>;
+          const hydratedSyllabus =
+            parsed.preferredSyllabus && isSyllabusEnabled(parsed.preferredSyllabus)
+              ? parsed.preferredSyllabus
+              : DEFAULT_SYLLABUS;
           setProgress({
-            preferredSyllabus: parsed.preferredSyllabus ?? 'local_sl',
+            preferredSyllabus: hydratedSyllabus,
             completedTopicIds: Array.isArray(parsed.completedTopicIds)
               ? parsed.completedTopicIds
               : [],

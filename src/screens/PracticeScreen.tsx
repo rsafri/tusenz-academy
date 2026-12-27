@@ -8,16 +8,21 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
+import { SubjectSelector } from '../components/CatalogFilters';
 import { DiagramCard } from '../components/DiagramCard';
 import { MathView } from '../components/MathView';
 import { ProBadge } from '../components/ProBadge';
 import { ProGate } from '../components/ProGate';
 import { SyllabusSwitcher } from '../components/SyllabusSwitcher';
+import {
+  getEnabledSubjects,
+  isCatalogItemEnabled,
+} from '../config/catalog';
 import { QUIZ_QUESTIONS } from '../data/quizzes';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
 import { useProgress } from '../storage/ProgressContext';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
-import { QuizQuestion, Topic } from '../types/curriculum';
+import { QuizQuestion, SubjectId, Topic } from '../types/curriculum';
 
 interface PracticeScreenProps {
   initialTopic?: Topic | null;
@@ -33,6 +38,9 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
   const { canUseFeature, openPaywall } = useEntitlement();
   const { progress, setPreferredSyllabus, recordQuizAttempt } = useProgress();
 
+  const defaultSubject: SubjectId = getEnabledSubjects()[0]?.id ?? 'maths';
+  const [selectedSubject, setSelectedSubject] =
+    useState<SubjectId>(defaultSubject);
   const [activeQuestions, setActiveQuestions] = useState<QuizQuestion[] | null>(
     null
   );
@@ -46,19 +54,33 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
 
   const syllabusQuestions = useMemo(
     () =>
-      QUIZ_QUESTIONS.filter((q) => q.syllabusId === progress.preferredSyllabus),
-    [progress.preferredSyllabus]
+      QUIZ_QUESTIONS.filter(
+        (q) =>
+          isCatalogItemEnabled(q) &&
+          q.subjectId === selectedSubject &&
+          q.syllabusId === progress.preferredSyllabus
+      ),
+    [progress.preferredSyllabus, selectedSubject]
   );
 
   // Auto-start if user clicked "Practice Quiz for This Unit" from TopicDetailScreen
   useEffect(() => {
     if (!initialTopic) return;
-    const topicQs = QUIZ_QUESTIONS.filter((q) => q.topicId === initialTopic.id);
+    const topicQs = QUIZ_QUESTIONS.filter(
+      (q) => isCatalogItemEnabled(q) && q.topicId === initialTopic.id
+    );
     const pool =
       topicQs.length > 0
         ? topicQs
-        : QUIZ_QUESTIONS.filter((q) => q.syllabusId === initialTopic.syllabusId);
-    startQuiz(pool, false, initialTopic.id);
+        : QUIZ_QUESTIONS.filter(
+            (q) =>
+              isCatalogItemEnabled(q) &&
+              q.subjectId === initialTopic.subjectId &&
+              q.syllabusId === initialTopic.syllabusId
+          );
+    if (pool.length > 0) {
+      startQuiz(pool, false, initialTopic.id);
+    }
     onClearInitialTopic?.();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialTopic]);
@@ -80,6 +102,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
     isTimed: boolean,
     topicId = 'mixed'
   ) => {
+    if (questions.length === 0) return;
     if (isTimed && !canUseFeature('TIMED_MOCK_EXAMS')) {
       openPaywall('TIMED_MOCK_EXAMS');
       return;
@@ -338,6 +361,11 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
           Build exam speed and accuracy for {activeSyllabus.shortName}.
         </Text>
       </View>
+
+      <SubjectSelector
+        selected={selectedSubject}
+        onSelect={setSelectedSubject}
+      />
 
       <SyllabusSwitcher
         selected={progress.preferredSyllabus}

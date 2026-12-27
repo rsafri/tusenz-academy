@@ -1,6 +1,7 @@
 import React from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { SYLLABUSES } from '../data/syllabuses';
+import { getEnabledSyllabuses } from '../config/catalog';
+import { SYLLABUS_BY_ID } from '../data/syllabuses';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
 import { SyllabusId } from '../types/curriculum';
 
@@ -13,9 +14,17 @@ export const SyllabusSwitcher: React.FC<SyllabusSwitcherProps> = ({
   selected,
   onSelect,
 }) => {
+  const enabledSyllabuses = getEnabledSyllabuses().map(
+    (item) => SYLLABUS_BY_ID[item.id]
+  );
+
+  if (enabledSyllabuses.length <= 1) {
+    return null;
+  }
+
   return (
     <View style={styles.container}>
-      {SYLLABUSES.map((item) => {
+      {enabledSyllabuses.map((item) => {
         const isActive = item.id === selected;
         return (
           <Pressable

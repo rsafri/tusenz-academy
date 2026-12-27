@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  BackHandler,
   Platform,
   Pressable,
   StyleSheet,
@@ -53,6 +54,27 @@ const AppShell: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabKey>('learn');
   const [selectedTopic, setSelectedTopic] = useState<Topic | null>(null);
   const [practiceTopic, setPracticeTopic] = useState<Topic | null>(null);
+
+  useEffect(() => {
+    if (Platform.OS !== 'android') return;
+
+    const subscription = BackHandler.addEventListener(
+      'hardwareBackPress',
+      () => {
+        if (selectedTopic) {
+          setSelectedTopic(null);
+          return true;
+        }
+        if (activeTab !== 'learn') {
+          setActiveTab('learn');
+          return true;
+        }
+        return false;
+      }
+    );
+
+    return () => subscription.remove();
+  }, [selectedTopic, activeTab]);
 
   const handlePracticeFromTopic = (topic: Topic) => {
     setSelectedTopic(null);
