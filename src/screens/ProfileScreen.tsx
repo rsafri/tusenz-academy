@@ -12,7 +12,10 @@ import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
 import { FREE_TIER_LIMITS } from '../billing/featureConfig';
 import { ProBadge } from '../components/ProBadge';
-import { isCatalogItemEnabled } from '../config/catalog';
+import {
+  hasAdvancedLevelsEnabled,
+  isCatalogItemEnabled,
+} from '../config/catalog';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
 import { TOPICS } from '../data/topics';
 import { useProgress } from '../storage/ProgressContext';
@@ -33,6 +36,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onOpenTopic }) => 
     canUseFeature,
   } = useEntitlement();
   const { progress, streakDays, resetProgress } = useProgress();
+  const advancedLevelsActive = hasAdvancedLevelsEnabled();
 
   const bookmarkedTopics = TOPICS.filter(
     (t) => isCatalogItemEnabled(t) && progress.bookmarkedTopicIds.includes(t.id)
@@ -69,8 +73,12 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onOpenTopic }) => 
         </View>
         <Text style={styles.planDesc}>
           {isPro
-            ? `All Sri Lanka A/L, Cambridge 9709 & Edexcel IAL modules unlocked (${entitlement.activeSku ?? 'Pro'}).`
-            : 'Enjoy core O/L & IGCSE topics offline for free. Upgrade anytime when you need A/L units, Timed Sprints & worked solutions.'}
+            ? advancedLevelsActive
+              ? `All Sri Lanka A/L, Cambridge 9709 & Edexcel IAL modules unlocked (${entitlement.activeSku ?? 'Pro'}).`
+              : `All Grades 6–9, GCE O/L & IGCSE Pro Formula Sheets, Timed Exam Sprints & Exam-Style Worked Solutions unlocked (${entitlement.activeSku ?? 'Pro'}).`
+            : advancedLevelsActive
+              ? 'Enjoy core O/L & IGCSE topics offline for free. Upgrade anytime when you need A/L units, Timed Exam Sprints & worked solutions.'
+              : 'Enjoy core Grades 6–9, GCE O/L & IGCSE topics offline for free. Upgrade anytime for Timed Exam Sprints, Exam-Style Worked Solutions & Pro Formula Sheets.'}
         </Text>
 
         {!isPro ? (
@@ -178,9 +186,9 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({ onOpenTopic }) => 
         </View>
         <Text style={styles.cardTitle}>About Tusenz Academy</Text>
         <Text style={styles.aboutText}>
-          Sense of Knowledge — dedicated Mathematics coaching & offline digital
-          study tools for Sri Lanka Local (O/L & A/L Combined), Cambridge
-          (IGCSE & 9709), and Pearson Edexcel (IGCSE & IAL) students.
+          {advancedLevelsActive
+            ? 'Sense of Knowledge — dedicated Mathematics coaching & offline digital study tools for Sri Lanka Local (O/L & A/L Combined), Cambridge (IGCSE & 9709), and Pearson Edexcel (IGCSE & IAL) students.'
+            : 'Sense of Knowledge — dedicated Mathematics coaching & offline digital study tools for Grades 6–9 (Lower Secondary), Sri Lanka GCE O/L, Cambridge IGCSE (0580), and Pearson Edexcel IGCSE (4MA1) students.'}
         </Text>
         <View style={styles.socialRow}>
           <View style={styles.socialPill}>

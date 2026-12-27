@@ -175,6 +175,7 @@ export const FormulasScreen: React.FC = () => {
                   </View>
                   <DiagramCard
                     diagramUrl={item.diagramUrl}
+                    diagramSource={item.diagramSource}
                     caption={item.diagramCaption}
                   />
                   <Text style={styles.note}>{item.note}</Text>

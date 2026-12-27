@@ -183,6 +183,111 @@ runTest('Local (SL), Cambridge & Edexcel curriculum & quiz integrity', () => {
   }
 });
 
+runTest('Dynamic syllabus & Pro copy hides disabled A/L labels by default', () => {
+  const forbiddenAlPattern = /\b(A\/L|9709|IAL|Combined Maths|Combined Mathematics)\b/i;
+
+  for (const s of SYLLABUSES) {
+    assert(
+      !forbiddenAlPattern.test(s.regionLabel),
+      `Syllabus ${s.id} regionLabel leaks disabled A/L copy: "${s.regionLabel}"`
+    );
+    assert(
+      !forbiddenAlPattern.test(s.description),
+      `Syllabus ${s.id} description leaks disabled A/L copy: "${s.description}"`
+    );
+  }
+
+  for (const feat of Object.values(FEATURE_MATRIX)) {
+    assert(
+      !forbiddenAlPattern.test(feat.title),
+      `Feature ${feat.key} title leaks disabled A/L copy: "${feat.title}"`
+    );
+    assert(
+      !forbiddenAlPattern.test(feat.description),
+      `Feature ${feat.key} description leaks disabled A/L copy: "${feat.description}"`
+    );
+  }
+});
+
+runTest('Lower Secondary, Tamil & Sinhala starter content and offline SVG diagrams', () => {
+  const lowerSecTopics = TOPICS.filter(
+    (t) => isCatalogItemEnabled(t) && t.levelId === 'lower_secondary'
+  );
+  const lowerSecFormulas = FORMULAS.filter(
+    (f) => isCatalogItemEnabled(f) && f.levelId === 'lower_secondary'
+  );
+  const lowerSecQuizzes = QUIZ_QUESTIONS.filter(
+    (q) => isCatalogItemEnabled(q) && q.levelId === 'lower_secondary'
+  );
+
+  assert(
+    lowerSecTopics.length >= 2,
+    'Expected at least 2 enabled Lower Secondary starter topics'
+  );
+  assert(
+    lowerSecFormulas.length >= 2,
+    'Expected at least 2 enabled Lower Secondary starter formulas'
+  );
+  assert(
+    lowerSecQuizzes.length >= 2,
+    'Expected at least 2 enabled Lower Secondary starter quiz questions'
+  );
+
+  for (const medium of ['ta', 'si'] as const) {
+    assert(
+      TOPICS.some((t) => isCatalogItemEnabled(t) && t.medium === medium),
+      `Expected at least 1 enabled ${medium}-medium starter topic`
+    );
+    assert(
+      FORMULAS.some((f) => isCatalogItemEnabled(f) && f.medium === medium),
+      `Expected at least 1 enabled ${medium}-medium starter formula`
+    );
+    assert(
+      QUIZ_QUESTIONS.some((q) => isCatalogItemEnabled(q) && q.medium === medium),
+      `Expected at least 1 enabled ${medium}-medium starter quiz question`
+    );
+  }
+
+  const verifySvgDataUri = (label: string, uri?: string) => {
+    assert(
+      typeof uri === 'string' && uri.startsWith('data:image/svg+xml;base64,'),
+      `${label} should have an offline base64 SVG data URI`
+    );
+    const decoded = atob(
+      (uri as string).replace('data:image/svg+xml;base64,', '')
+    );
+    assert(
+      decoded.includes('<svg') && decoded.includes('viewBox='),
+      `${label} decoded SVG must contain <svg and viewBox`
+    );
+  };
+
+  const sectorFormula = FORMULAS.find((f) => f.id === 'f_sector_area');
+  verifySvgDataUri('Formula f_sector_area', sectorFormula?.diagramUrl);
+
+  const diagramTopics = TOPICS.filter(
+    (t) => isCatalogItemEnabled(t) && Boolean(t.diagramUrl)
+  );
+  assert(
+    diagramTopics.length >= 1,
+    'Expected at least 1 enabled topic with an offline diagram'
+  );
+  for (const t of diagramTopics) {
+    verifySvgDataUri(`Topic ${t.id}`, t.diagramUrl);
+  }
+
+  const diagramQuizzes = QUIZ_QUESTIONS.filter(
+    (q) => isCatalogItemEnabled(q) && Boolean(q.diagramUrl)
+  );
+  assert(
+    diagramQuizzes.length >= 1,
+    'Expected at least 1 enabled quiz question with an offline diagram'
+  );
+  for (const q of diagramQuizzes) {
+    verifySvgDataUri(`Quiz ${q.id}`, q.diagramUrl);
+  }
+});
+
 runTest('LaTeX formula syntax & KaTeX rendering integrity', () => {
   const verifyLatex = (label: string, latex?: string) => {
     if (!latex) return;

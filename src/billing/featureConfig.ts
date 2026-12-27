@@ -1,3 +1,4 @@
+import { hasAdvancedLevelsEnabled } from '../config/catalog';
 import { FeatureKey, PlanTier, SubscriptionOffering } from './types';
 
 export const FREE_TIER_LIMITS = {
@@ -11,6 +12,8 @@ export interface FeatureMeta {
   requiredTier: PlanTier;
 }
 
+const advancedLevelsActive = hasAdvancedLevelsEnabled();
+
 /**
  * Central feature gate matrix.
  * To move any feature from Pro to Free (e.g., for an exam-season promo)
@@ -19,30 +22,36 @@ export interface FeatureMeta {
 export const FEATURE_MATRIX: Record<FeatureKey, FeatureMeta> = {
   PRO_TOPICS: {
     key: 'PRO_TOPICS',
-    title: 'A/L, AS & IAL Advanced Units',
-    description:
-      'Unlock Sri Lanka A/L Combined Maths, Cambridge 9709, and Edexcel IAL modules.',
+    title: advancedLevelsActive
+      ? 'A/L, AS & IAL Advanced Units'
+      : 'Extended O/L & IGCSE Pro Units',
+    description: advancedLevelsActive
+      ? 'Unlock Sri Lanka A/L Combined Maths, Cambridge 9709, and Edexcel IAL modules.'
+      : 'Unlock exam-focused Grades 6–9 enrichment, GCE O/L & IGCSE Extended lessons.',
     requiredTier: 'pro',
   },
   PRO_FORMULAS: {
     key: 'PRO_FORMULAS',
-    title: 'Advanced Formula Packs',
-    description:
-      'Calculus rules, Binomial & Maclaurin series, Mechanics & Statistics sheets.',
+    title: advancedLevelsActive
+      ? 'Advanced Formula Packs'
+      : 'Pro Formula Sheets',
+    description: advancedLevelsActive
+      ? 'Calculus rules, Binomial & Maclaurin series, Mechanics & Statistics sheets.'
+      : 'Circle theorems, 3D cone & sphere mensuration, Sine Rule, and full O/L & IGCSE sheets.',
     requiredTier: 'pro',
   },
   TIMED_MOCK_EXAMS: {
     key: 'TIMED_MOCK_EXAMS',
-    title: 'Timed Exam Mode',
+    title: 'Timed Exam Sprints',
     description:
-      'Practice under real exam countdown pressure with instant accuracy analytics.',
+      'Practice under real exam countdown pressure with instant accuracy tracking.',
     requiredTier: 'pro',
   },
   STEP_BY_STEP_SOLUTIONS: {
     key: 'STEP_BY_STEP_SOLUTIONS',
-    title: 'Examiner Step-by-Step Working',
+    title: 'Exam-Style Worked Solutions',
     description:
-      'See full line-by-line worked methods for every quiz question and advanced example.',
+      'See full line-by-line examiner working for every quiz question and Part II worked example.',
     requiredTier: 'pro',
   },
   UNLIMITED_BOOKMARKS: {

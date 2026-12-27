@@ -11,6 +11,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
 import { FEATURE_MATRIX } from '../billing/featureConfig';
+import { hasAdvancedLevelsEnabled } from '../config/catalog';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
 import { ProBadge } from './ProBadge';
 
@@ -24,6 +25,7 @@ export const PaywallModal: React.FC = () => {
     restorePurchases,
     isPro,
   } = useEntitlement();
+  const advancedLevelsActive = hasAdvancedLevelsEnabled();
 
   const [selectedSku, setSelectedSku] = useState<string>(
     offerings[0]?.sku ?? 'tusenz_pro_term_pass'
@@ -98,8 +100,12 @@ export const PaywallModal: React.FC = () => {
             </Text>
             <Text style={styles.heroSubtitle}>
               {reasonMeta
-                ? `Upgrade to unlock "${reasonMeta.title}" plus every A/L, 9709 & IAL module offline.`
-                : 'Keep the lightweight Free foundation forever, or upgrade anytime for A/L modules, Timed Exams & step-by-step worked solutions.'}
+                ? advancedLevelsActive
+                  ? `Upgrade to unlock "${reasonMeta.title}" plus every A/L, 9709 & IAL module offline.`
+                  : `Upgrade to unlock "${reasonMeta.title}" along with Pro Formula Sheets, Timed Exam Sprints & Exam-Style Worked Solutions for Grades 6–9, GCE O/L & IGCSE.`
+                : advancedLevelsActive
+                  ? 'Keep the lightweight Free foundation forever, or upgrade anytime for A/L modules, Timed Exam Sprints & step-by-step worked solutions.'
+                  : 'Keep the lightweight Free foundation forever, or upgrade anytime for Timed Exam Sprints, Exam-Style Worked Solutions & Pro Formula Sheets.'}
             </Text>
           </View>
 

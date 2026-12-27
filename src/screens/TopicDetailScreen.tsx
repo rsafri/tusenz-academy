@@ -91,6 +91,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
 
         <DiagramCard
           diagramUrl={topic.diagramUrl}
+          diagramSource={topic.diagramSource}
           caption={topic.diagramCaption}
         />
 
@@ -147,6 +148,7 @@ export const TopicDetailScreen: React.FC<TopicDetailScreenProps> = ({
                 </View>
                 <DiagramCard
                   diagramUrl={example.diagramUrl}
+                  diagramSource={example.diagramSource}
                   caption={example.diagramCaption}
                 />
                 <View style={styles.stepsList}>

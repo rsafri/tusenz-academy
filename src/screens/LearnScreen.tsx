@@ -15,6 +15,7 @@ import { SyllabusSwitcher } from '../components/SyllabusSwitcher';
 import {
   getEnabledLevels,
   getEnabledSubjects,
+  hasAdvancedLevelsEnabled,
   isCatalogItemEnabled,
 } from '../config/catalog';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
@@ -383,11 +384,14 @@ export const LearnScreen: React.FC<LearnScreenProps> = ({ onOpenTopic }) => {
           <View style={styles.promoCopy}>
             <ProBadge compact label="TUSENZ PRO" />
             <Text style={styles.promoTitle}>
-              Preparing for A/L, Cambridge 9709, or Edexcel IAL?
+              {hasAdvancedLevelsEnabled()
+                ? 'Preparing for A/L, Cambridge 9709, or Edexcel IAL?'
+                : 'Aiming higher in Grades 6–9, GCE O/L, or IGCSE?'}
             </Text>
             <Text style={styles.promoSub}>
-              Unlock advanced Pure & Applied modules, Timed Exam Mode & full
-              examiner working.
+              {hasAdvancedLevelsEnabled()
+                ? 'Unlock advanced Pure & Applied modules, Timed Exam Sprints & full examiner working.'
+                : 'Unlock Pro Formula Sheets, Timed Exam Sprints & Exam-Style Worked Solutions offline.'}
             </Text>
           </View>
           <Ionicons name="arrow-forward-circle" size={28} color={COLORS.navy} />

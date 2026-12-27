@@ -1,6 +1,39 @@
 import { FormulaItem } from '../types/curriculum';
+import {
+  DIAGRAM_CIRCLE_SECTOR,
+  DIAGRAM_CIRCLE_THEOREM,
+  DIAGRAM_RIGHT_CONE,
+} from './diagrams';
 
 export const FORMULAS: FormulaItem[] = [
+  // FREE LOWER SECONDARY (GRADES 6–9) FORMULAS
+  {
+    id: 'f_ls_percentage_change',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusIds: ['local_sl', 'cambridge', 'edexcel'],
+    medium: 'en',
+    category: 'Algebra',
+    title: 'Percentage Change',
+    expression: '% Change = [ (New − Original) / Original ] × 100%',
+    latex: '\\text{Percentage Change} = \\frac{\\text{New} - \\text{Original}}{\\text{Original}} \\times 100\\%',
+    note: 'Positive values show a percentage increase; negative values show a percentage decrease.',
+    isPro: false,
+  },
+  {
+    id: 'f_ls_triangle_angles',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusIds: ['local_sl', 'cambridge', 'edexcel'],
+    medium: 'en',
+    category: 'Geometry',
+    title: 'Straight-Line & Triangle Angle Sums',
+    expression: '∠a + ∠b = 180°;  ∠A + ∠B + ∠C = 180°',
+    latex: '\\angle a + \\angle b = 180^\\circ, \\quad \\angle A + \\angle B + \\angle C = 180^\\circ',
+    note: 'Adjacent angles on a straight line and interior angles of any triangle always sum to 180°.',
+    isPro: false,
+  },
+
   // FREE O/L & IGCSE FORMULAS
   {
     id: 'f_quad_formula',
@@ -51,7 +84,9 @@ export const FORMULAS: FormulaItem[] = [
     title: 'Area of a Sector (Degrees)',
     expression: 'A = (θ / 360) × πr²',
     latex: 'A = \\frac{\\theta}{360^\\circ} \\times \\pi r^2',
-    note: 'In radians (A/L & IAL), this simplifies to A = ½ r² θ.',
+    diagramUrl: DIAGRAM_CIRCLE_SECTOR,
+    diagramCaption: 'Circle sector with centre O, radius r, central angle θ, and arc length L',
+    note: 'A sector of central angle θ° is the fraction θ/360 of the full circle area πr².',
     isPro: false,
   },
   {
@@ -77,7 +112,35 @@ export const FORMULAS: FormulaItem[] = [
     title: 'Pythagorean Identity',
     expression: 'sin²θ + cos²θ = 1',
     latex: '\\sin^2 \\theta + \\cos^2 \\theta = 1',
-    note: 'Foundation identity for solving trig equations in O/L, IGCSE & A/L.',
+    note: 'Foundation identity for solving trigonometry equations in GCE O/L & IGCSE.',
+    isPro: false,
+  },
+
+  // TRILINGUAL STARTER FORMULAS (TAMIL & SINHALA — SRI LANKA LOCAL)
+  {
+    id: 'f_ol_pythagoras_ta',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
+    syllabusIds: ['local_sl'],
+    medium: 'ta',
+    category: 'Geometry',
+    title: 'பைத்தகரஸ் தேற்றம் (Pythagoras Theorem)',
+    expression: 'a² + b² = c²',
+    latex: 'a^2 + b^2 = c^2',
+    note: 'செங்கோண முக்கோணியில் செம்பக்கத்தின் (c) வர்க்கம் மற்றைய இரு பக்கங்களின் வர்க்கங்களின் கூட்டுத்தொகைக்கு சமன்.',
+    isPro: false,
+  },
+  {
+    id: 'f_ol_pythagoras_si',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
+    syllabusIds: ['local_sl'],
+    medium: 'si',
+    category: 'Geometry',
+    title: 'පයිතගරස් ප්‍රමේයය (Pythagoras Theorem)',
+    expression: 'a² + b² = c²',
+    latex: 'a^2 + b^2 = c^2',
+    note: 'සෘජුකෝණී ත්‍රිකෝණයක කර්ණයේ (c) වර්ගය අනෙක් පාද දෙකේ වර්ගවල ඓක්‍යයට සමාන වේ.',
     isPro: false,
   },
 
@@ -92,6 +155,8 @@ export const FORMULAS: FormulaItem[] = [
     title: 'Circle Theorems — Centre & Cyclic Angles',
     expression: '∠Centre = 2∠Circumference;  ∠A + ∠C = 180°',
     latex: '\\angle\\text{Centre} = 2\\angle\\text{Circumference}, \\quad \\angle A + \\angle C = 180^\\circ',
+    diagramUrl: DIAGRAM_CIRCLE_THEOREM,
+    diagramCaption: 'Angle subtended at the centre O is twice the angle at the circumference B',
     note: 'Core O/L & IGCSE circle theorems: angle at the centre is twice the angle at the circumference, and opposite angles of a cyclic quadrilateral sum to 180°.',
     isPro: true,
   },
@@ -105,6 +170,8 @@ export const FORMULAS: FormulaItem[] = [
     title: 'Right Circular Cone — Surface Area & Volume',
     expression: 'CSA = πrl,  TSA = πr(r + l),  V = ⅓πr²h',
     latex: '\\text{CSA} = \\pi r l, \\quad \\text{TSA} = \\pi r(r + l), \\quad V = \\frac{1}{3}\\pi r^2 h',
+    diagramUrl: DIAGRAM_RIGHT_CONE,
+    diagramCaption: 'Right circular cone showing vertical height h, base radius r, and slant height l',
     note: 'Slant height l = √(r² + h²). High-yield mensuration formula for GCE O/L Part II, IGCSE 0580 & Edexcel 4MA1.',
     isPro: true,
   },

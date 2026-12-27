@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -8,12 +8,15 @@ import {
   View,
   ViewStyle,
 } from 'react-native';
-import { Image } from 'expo-image';
+import { Image, ImageSource } from 'expo-image';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
 
 export interface DiagramCardProps {
+  /** Remote HTTPS URL or inline offline data URI (e.g. data:image/svg+xml;base64,...). */
   diagramUrl?: string;
+  /** Optional bundled local asset (e.g. require('../../assets/...')) or expo-image ImageSource. */
+  diagramSource?: ImageSource | number;
   caption?: string;
   aspectRatio?: number;
   maxHeight?: number;
@@ -26,6 +29,7 @@ export interface DiagramCardProps {
 
 export const DiagramCard: React.FC<DiagramCardProps> = ({
   diagramUrl,
+  diagramSource,
   caption,
   aspectRatio = 16 / 10,
   maxHeight = 220,
@@ -34,24 +38,41 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
   style,
 }) => {
   const trimmedUrl = diagramUrl?.trim();
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasError, setHasError] = useState(false);
+  const hasSource = Boolean(diagramSource || trimmedUrl);
+  const isInlineDataUri = Boolean(trimmedUrl?.startsWith('data:'));
+  const isOfflineSource = Boolean(diagramSource || isInlineDataUri);
+  const sourceKey =
+    typeof diagramSource === 'number'
+      ? `asset-${diagramSource}`
+      : trimmedUrl ?? 'custom-source';
+
+  const [loadState, setLoadState] = useState<{
+    key: string;
+    isLoading: boolean;
+    hasError: boolean;
+  }>({
+    key: sourceKey,
+    isLoading: !isOfflineSource,
+    hasError: false,
+  });
   const [retryCount, setRetryCount] = useState(0);
 
-  useEffect(() => {
-    setIsLoading(true);
-    setHasError(false);
-  }, [trimmedUrl, retryCount]);
-
-  if (!trimmedUrl) {
+  if (!hasSource) {
     return null;
   }
+
+  const stateMatchesCurrent = loadState.key === `${sourceKey}-${retryCount}`;
+  const isLoading = stateMatchesCurrent ? loadState.isLoading : !isOfflineSource;
+  const hasError = stateMatchesCurrent ? loadState.hasError : false;
 
   if (hasError && hideOnError) {
     return null;
   }
 
   const isDark = variant === 'dark';
+  const resolvedSource: ImageSource | number =
+    diagramSource ?? { uri: trimmedUrl as string };
+  const currentKey = `${sourceKey}-${retryCount}`;
 
   if (hasError) {
     return (
@@ -74,7 +95,9 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
               isDark ? styles.fallbackTitleDark : styles.fallbackTitleLight,
             ]}
           >
-            Diagram unavailable offline
+            {isOfflineSource
+              ? 'Unable to render diagram'
+              : 'Diagram unavailable offline'}
           </Text>
           <Text
             style={[
@@ -82,7 +105,9 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
               isDark ? styles.fallbackSubDark : styles.fallbackSubLight,
             ]}
           >
-            Connect once to cache this diagram on your device.
+            {isOfflineSource
+              ? 'Tap retry to reload this bundled diagram.'
+              : 'Connect once to cache this diagram on your device.'}
           </Text>
         </View>
         <Pressable
@@ -129,24 +154,37 @@ export const DiagramCard: React.FC<DiagramCardProps> = ({
         ]}
       >
         <Image
-          key={`${trimmedUrl}-${retryCount}`}
-          source={{ uri: trimmedUrl }}
+          key={currentKey}
+          source={resolvedSource}
           style={styles.image}
-          cachePolicy="disk"
+          cachePolicy={isOfflineSource ? 'memory' : 'disk'}
           contentFit="contain"
-          transition={{ duration: 200, skipOnCacheHit: 'all' }}
+          transition={
+            isOfflineSource ? 0 : { duration: 200, skipOnCacheHit: 'all' }
+          }
           accessibilityLabel={caption || 'Mathematical diagram'}
           onLoadStart={() => {
-            setIsLoading(true);
-            setHasError(false);
+            if (!isOfflineSource) {
+              setLoadState({
+                key: currentKey,
+                isLoading: true,
+                hasError: false,
+              });
+            }
           }}
           onLoad={() => {
-            setIsLoading(false);
-            setHasError(false);
+            setLoadState({
+              key: currentKey,
+              isLoading: false,
+              hasError: false,
+            });
           }}
           onError={() => {
-            setIsLoading(false);
-            setHasError(true);
+            setLoadState({
+              key: currentKey,
+              isLoading: false,
+              hasError: true,
+            });
           }}
         />
 

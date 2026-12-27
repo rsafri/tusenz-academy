@@ -149,6 +149,10 @@ export function isLevelEnabled(id: LevelId): boolean {
   return LEVELS.some((l) => l.id === id && l.enabled);
 }
 
+export function hasAdvancedLevelsEnabled(): boolean {
+  return isLevelEnabled('local_al') || isLevelEnabled('ias_ial');
+}
+
 export function isSyllabusEnabled(id: SyllabusId): boolean {
   return SYLLABUS_CATALOG.some((s) => s.id === id && s.enabled);
 }

@@ -1,9 +1,47 @@
 import { QuizQuestion } from '../types/curriculum';
+import { DIAGRAM_CIRCLE_SECTOR, DIAGRAM_CYCLIC_QUAD } from './diagrams';
 
 export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // ========================
   // LOCAL (SRI LANKA)
   // ========================
+  {
+    id: 'q_sl_ls_1',
+    topicId: 'sl_ls_percentages_ratios',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'local_sl',
+    medium: 'en',
+    prompt:
+      'LKR 2,000 is shared between Nimal and Kavindi in the ratio 2 : 3. How much does Kavindi receive?',
+    options: ['LKR 800', 'LKR 1,000', 'LKR 1,200', 'LKR 1,500'],
+    correctIndex: 2,
+    quickHint: 'Add the ratio parts (2 + 3 = 5) first, then find 3 parts.',
+    detailedSolution: [
+      'Total ratio parts = 2 + 3 = 5 parts.',
+      'Value of 1 part = LKR 2,000 ÷ 5 = LKR 400.',
+      "Kavindi's share (3 parts) = 3 × 400 = LKR 1,200.",
+    ],
+    difficulty: 'core',
+  },
+  {
+    id: 'q_sl_ls_2',
+    topicId: 'sl_ls_linear_angles',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'local_sl',
+    medium: 'en',
+    prompt: 'Solve the linear equation for x:',
+    latex: '4x - 5 = 19',
+    options: ['x = 3.5', 'x = 5', 'x = 6', 'x = 7'],
+    correctIndex: 2,
+    quickHint: 'Add 5 to both sides first, then divide by 4.',
+    detailedSolution: [
+      'Add 5 to both sides: 4x = 19 + 5 = 24.',
+      'Divide both sides by 4: x = 24 ÷ 4 = 6.',
+    ],
+    difficulty: 'core',
+  },
   {
     id: 'q_sl_1',
     topicId: 'sl_ol_quadratics',
@@ -32,6 +70,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     medium: 'en',
     prompt:
       'In a cyclic quadrilateral PQRS, ∠P = 74°. What is the value of the opposite angle ∠R?',
+    diagramUrl: DIAGRAM_CYCLIC_QUAD,
+    diagramCaption: 'Cyclic quadrilateral PQRS inscribed in a circle with ∠P = 74°',
     options: ['74°', '106°', '148°', '90°'],
     correctIndex: 1,
     quickHint: 'Opposite angles of a cyclic quadrilateral add up to 180°.',
@@ -57,6 +97,44 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     detailedSolution: [
       'tan θ = Opposite / Adjacent = 6 / 6 = 1.',
       'The acute angle whose tangent equals 1 is θ = 45°.',
+    ],
+    difficulty: 'core',
+  },
+  {
+    id: 'q_sl_ta_1',
+    topicId: 'sl_ol_pythagoras_ta',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
+    syllabusId: 'local_sl',
+    medium: 'ta',
+    prompt:
+      'செங்கோண முக்கோணியின் இரு செங்கோணப் பக்கங்கள் 6 cm மற்றும் 8 cm எனில், செம்பக்கத்தின் நீளம் என்ன?',
+    latex: 'c = \\sqrt{6^2 + 8^2}',
+    options: ['10 cm', '12 cm', '14 cm', '48 cm'],
+    correctIndex: 0,
+    quickHint: 'பைத்தகரஸ் தேற்றத்தைப் பயன்படுத்தவும்: a² + b² = c².',
+    detailedSolution: [
+      'c² = 6² + 8² = 36 + 64 = 100.',
+      'இருபுறமும் வர்க்கமூலம் எடுக்க: c = √100 = 10 cm.',
+    ],
+    difficulty: 'core',
+  },
+  {
+    id: 'q_sl_si_1',
+    topicId: 'sl_ol_pythagoras_si',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
+    syllabusId: 'local_sl',
+    medium: 'si',
+    prompt:
+      'සෘජුකෝණී ත්‍රිකෝණයක සෘජුකෝණයට යාබද පාද 6 cm සහ 8 cm නම්, කර්ණයේ දිග කීයද?',
+    latex: 'c = \\sqrt{6^2 + 8^2}',
+    options: ['10 cm', '12 cm', '14 cm', '48 cm'],
+    correctIndex: 0,
+    quickHint: 'පයිතගරස් ප්‍රමේයය භාවිතා කරන්න: a² + b² = c².',
+    detailedSolution: [
+      'c² = 6² + 8² = 36 + 64 = 100.',
+      'වර්ගමූලය ගත් විට: c = √100 = 10 cm.',
     ],
     difficulty: 'core',
   },
@@ -101,6 +179,24 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // CAMBRIDGE (CAIE)
   // ========================
   {
+    id: 'q_caie_ls_1',
+    topicId: 'caie_ls_linear_angles',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'cambridge',
+    medium: 'en',
+    prompt:
+      'Two adjacent angles on a straight line measure 118° and x°. What is the value of x?',
+    options: ['52°', '62°', '72°', '118°'],
+    correctIndex: 1,
+    quickHint: 'Angles on a straight line add up to 180°.',
+    detailedSolution: [
+      'Set up the equation: 118° + x = 180°.',
+      'Subtract 118° from 180°: x = 180° − 118° = 62°.',
+    ],
+    difficulty: 'core',
+  },
+  {
     id: 'q_caie_1',
     topicId: 'caie_igcse_lines',
     subjectId: 'maths',
@@ -126,6 +222,8 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     syllabusId: 'cambridge',
     medium: 'en',
     prompt: 'What is the arc length of a quarter-circle (90°) with radius 8 cm in terms of π?',
+    diagramUrl: DIAGRAM_CIRCLE_SECTOR,
+    diagramCaption: 'Sector reference: arc length L = (θ/360) × 2πr',
     options: ['2π cm', '4π cm', '8π cm', '16π cm'],
     correctIndex: 1,
     quickHint: 'Arc length = (90 / 360) × 2πr.',
@@ -176,6 +274,24 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
   // ========================
   // EDEXCEL (PEARSON)
   // ========================
+  {
+    id: 'q_edx_ls_1',
+    topicId: 'edexcel_ls_percentages_ratios',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'edexcel',
+    medium: 'en',
+    prompt:
+      'A jacket normally costs $80. In a sale, it is reduced by 15%. What is the sale price?',
+    options: ['$65', '$68', '$70', '$72'],
+    correctIndex: 1,
+    quickHint: 'Find 15% of 80 (10% is 8, 5% is 4), then subtract from 80.',
+    detailedSolution: [
+      '15% of $80 = 0.15 × 80 = $12.',
+      'Sale price = $80 − $12 = $68.',
+    ],
+    difficulty: 'core',
+  },
   {
     id: 'q_edx_1',
     topicId: 'edexcel_igcse_sequences',

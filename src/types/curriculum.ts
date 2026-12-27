@@ -51,12 +51,15 @@ export interface SyllabusInfo {
   description: string;
 }
 
+export type DiagramAsset = number | { uri: string };
+
 export interface WorkedExample {
   id: string;
   title: string;
   problem: string;
   latex?: string;
   diagramUrl?: string;
+  diagramSource?: DiagramAsset;
   diagramCaption?: string;
   steps: string[];
   finalAnswer: string;
@@ -73,6 +76,7 @@ export interface QuizQuestion {
   prompt: string;
   latex?: string;
   diagramUrl?: string;
+  diagramSource?: DiagramAsset;
   diagramCaption?: string;
   options: string[];
   correctIndex: number;
@@ -101,6 +105,7 @@ export interface Topic {
   isPro: boolean;
   latex?: string;
   diagramUrl?: string;
+  diagramSource?: DiagramAsset;
   diagramCaption?: string;
   summaryPoints: string[];
   keyFormulas: TopicKeyFormula[];
@@ -118,6 +123,7 @@ export interface FormulaItem {
   expression: string;
   latex?: string;
   diagramUrl?: string;
+  diagramSource?: DiagramAsset;
   diagramCaption?: string;
   note: string;
   isPro: boolean;

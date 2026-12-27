@@ -8,7 +8,7 @@ import {
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useEntitlement } from '../billing/EntitlementContext';
-import { SubjectSelector } from '../components/CatalogFilters';
+import { MediumFilter, SubjectSelector } from '../components/CatalogFilters';
 import { DiagramCard } from '../components/DiagramCard';
 import { MathView } from '../components/MathView';
 import { ProBadge } from '../components/ProBadge';
@@ -22,7 +22,7 @@ import { QUIZ_QUESTIONS } from '../data/quizzes';
 import { SYLLABUS_BY_ID } from '../data/syllabuses';
 import { useProgress } from '../storage/ProgressContext';
 import { COLORS, RADIUS, SPACING } from '../theme/tokens';
-import { QuizQuestion, SubjectId, Topic } from '../types/curriculum';
+import { MediumId, QuizQuestion, SubjectId, Topic } from '../types/curriculum';
 
 interface PracticeScreenProps {
   initialTopic?: Topic | null;
@@ -41,6 +41,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
   const defaultSubject: SubjectId = getEnabledSubjects()[0]?.id ?? 'maths';
   const [selectedSubject, setSelectedSubject] =
     useState<SubjectId>(defaultSubject);
+  const [mediumFilter, setMediumFilter] = useState<'all' | MediumId>('all');
   const [activeQuestions, setActiveQuestions] = useState<QuizQuestion[] | null>(
     null
   );
@@ -58,9 +59,10 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
         (q) =>
           isCatalogItemEnabled(q) &&
           q.subjectId === selectedSubject &&
-          q.syllabusId === progress.preferredSyllabus
+          q.syllabusId === progress.preferredSyllabus &&
+          (mediumFilter === 'all' || q.medium === mediumFilter)
       ),
-    [progress.preferredSyllabus, selectedSubject]
+    [progress.preferredSyllabus, selectedSubject, mediumFilter]
   );
 
   // Auto-start if user clicked "Practice Quiz for This Unit" from TopicDetailScreen
@@ -246,6 +248,7 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
           ) : null}
           <DiagramCard
             diagramUrl={q.diagramUrl}
+            diagramSource={q.diagramSource}
             caption={q.diagramCaption}
             variant="dark"
             style={styles.qDiagram}
@@ -372,55 +375,93 @@ export const PracticeScreen: React.FC<PracticeScreenProps> = ({
         onSelect={setPreferredSyllabus}
       />
 
-      {/* Free Quick Practice */}
-      <View style={styles.modeCard}>
-        <View style={styles.modeHeader}>
-          <View style={styles.freePill}>
-            <Text style={styles.freePillText}>FREE MODE</Text>
-          </View>
-          <Text style={styles.qCount}>{syllabusQuestions.length} Questions</Text>
-        </View>
-        <Text style={styles.modeTitle}>Quick Syllabus Practice</Text>
-        <Text style={styles.modeDesc}>
-          Untimed revision drill with instant answer checks and conceptual hints
-          for {activeSyllabus.fullName}.
-        </Text>
-        <Pressable
-          onPress={() => startQuiz(syllabusQuestions, false)}
-          style={({ pressed }) => [styles.primaryBtn, pressed && styles.pressed]}
-        >
-          <Ionicons name="play" size={16} color="#FFFFFF" />
-          <Text style={styles.primaryBtnText}>Start Quick Practice</Text>
-        </Pressable>
-      </View>
+      <MediumFilter selected={mediumFilter} onSelect={setMediumFilter} />
 
-      {/* Pro Timed Exam Mode */}
-      <View style={[styles.modeCard, styles.proModeCard]}>
-        <View style={styles.modeHeader}>
-          <ProBadge label="PRO MODE" />
-          <Text style={styles.qCount}>{TIMED_SECONDS}s Countdown</Text>
-        </View>
-        <Text style={styles.modeTitle}>Timed Past-Paper Sprint</Text>
-        <Text style={styles.modeDesc}>
-          Simulate exam pressure with a live countdown timer and full examiner
-          worked solutions after each question.
-        </Text>
-        <Pressable
-          onPress={() => startQuiz(syllabusQuestions, true)}
-          style={({ pressed }) => [styles.navyBtn, pressed && styles.pressed]}
-        >
+      {syllabusQuestions.length === 0 ? (
+        <View style={styles.emptyCard}>
           <Ionicons
-            name={canUseFeature('TIMED_MOCK_EXAMS') ? 'timer' : 'lock-closed'}
-            size={16}
-            color="#FFFFFF"
+            name="help-circle-outline"
+            size={26}
+            color={COLORS.textMuted}
           />
-          <Text style={styles.primaryBtnText}>
-            {canUseFeature('TIMED_MOCK_EXAMS')
-              ? 'Launch Timed Sprint'
-              : 'Unlock Timed Sprint'}
+          <Text style={styles.emptyTitle}>No practice questions yet</Text>
+          <Text style={styles.emptySub}>
+            Questions for {activeSyllabus.shortName} in this medium are coming
+            soon. Reset your filters to practice available questions.
           </Text>
-        </Pressable>
-      </View>
+          {mediumFilter !== 'all' ? (
+            <Pressable
+              onPress={() => setMediumFilter('all')}
+              style={styles.resetFilterBtn}
+            >
+              <Text style={styles.resetFilterText}>Reset Filters</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      ) : (
+        <>
+          {/* Free Quick Practice */}
+          <View style={styles.modeCard}>
+            <View style={styles.modeHeader}>
+              <View style={styles.freePill}>
+                <Text style={styles.freePillText}>FREE MODE</Text>
+              </View>
+              <Text style={styles.qCount}>
+                {syllabusQuestions.length}{' '}
+                {syllabusQuestions.length === 1 ? 'Question' : 'Questions'}
+              </Text>
+            </View>
+            <Text style={styles.modeTitle}>Quick Syllabus Practice</Text>
+            <Text style={styles.modeDesc}>
+              Untimed revision drill with instant answer checks and conceptual
+              hints for {activeSyllabus.fullName}.
+            </Text>
+            <Pressable
+              onPress={() => startQuiz(syllabusQuestions, false)}
+              style={({ pressed }) => [
+                styles.primaryBtn,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Ionicons name="play" size={16} color="#FFFFFF" />
+              <Text style={styles.primaryBtnText}>Start Quick Practice</Text>
+            </Pressable>
+          </View>
+
+          {/* Pro Timed Exam Mode */}
+          <View style={[styles.modeCard, styles.proModeCard]}>
+            <View style={styles.modeHeader}>
+              <ProBadge label="PRO MODE" />
+              <Text style={styles.qCount}>{TIMED_SECONDS}s Countdown</Text>
+            </View>
+            <Text style={styles.modeTitle}>Timed Past-Paper Sprint</Text>
+            <Text style={styles.modeDesc}>
+              Simulate exam pressure with a live countdown timer and full
+              examiner worked solutions after each question.
+            </Text>
+            <Pressable
+              onPress={() => startQuiz(syllabusQuestions, true)}
+              style={({ pressed }) => [
+                styles.navyBtn,
+                pressed && styles.pressed,
+              ]}
+            >
+              <Ionicons
+                name={
+                  canUseFeature('TIMED_MOCK_EXAMS') ? 'timer' : 'lock-closed'
+                }
+                size={16}
+                color="#FFFFFF"
+              />
+              <Text style={styles.primaryBtnText}>
+                {canUseFeature('TIMED_MOCK_EXAMS')
+                  ? 'Launch Timed Sprint'
+                  : 'Unlock Timed Sprint'}
+              </Text>
+            </Pressable>
+          </View>
+        </>
+      )}
 
       {/* Recent Scores */}
       <View style={styles.recentBlock}>
@@ -477,6 +518,38 @@ const styles = StyleSheet.create({
   pageSubtitle: {
     fontSize: 13,
     color: COLORS.textSecondary,
+  },
+  emptyCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: RADIUS.xl,
+    padding: SPACING.xl,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    alignItems: 'center',
+    gap: SPACING.sm,
+  },
+  emptyTitle: {
+    fontSize: 15.5,
+    fontWeight: '800',
+    color: COLORS.text,
+  },
+  emptySub: {
+    fontSize: 13,
+    color: COLORS.textSecondary,
+    textAlign: 'center',
+    lineHeight: 19,
+  },
+  resetFilterBtn: {
+    marginTop: SPACING.xs,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: RADIUS.pill,
+    backgroundColor: COLORS.tealSoft,
+  },
+  resetFilterText: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: COLORS.tealDark,
   },
   modeCard: {
     backgroundColor: COLORS.surface,

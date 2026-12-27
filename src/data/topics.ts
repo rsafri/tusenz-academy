@@ -1,9 +1,97 @@
 import { Topic } from '../types/curriculum';
+import { DIAGRAM_CIRCLE_SECTOR, DIAGRAM_CIRCLE_THEOREM } from './diagrams';
 
 export const TOPICS: Topic[] = [
   // ========================
   // LOCAL (SRI LANKA)
   // ========================
+  {
+    id: 'sl_ls_percentages_ratios',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'local_sl',
+    medium: 'en',
+    level: 'foundation',
+    levelBadge: 'Grades 6–9 • Lower Sec',
+    title: 'Percentages & Ratios',
+    subtitle: 'Percentage increase/decrease, sharing in a ratio & unitary method',
+    estimatedMinutes: 7,
+    isPro: false,
+    summaryPoints: [
+      'A percentage expresses a fraction out of 100; convert decimals or fractions by multiplying by 100%.',
+      'To share a total amount in the ratio a : b, first find the total parts (a + b), then compute one part.',
+      'Always simplify ratios to lowest whole-number form by dividing all terms by their highest common factor.',
+    ],
+    keyFormulas: [
+      {
+        label: 'Percentage Change',
+        expression: '% Change = [ (New − Original) / Original ] × 100%',
+        latex: '\\text{Percentage Change} = \\frac{\\text{New} - \\text{Original}}{\\text{Original}} \\times 100\\%',
+      },
+      {
+        label: 'Ratio Share',
+        expression: 'Share of a = [ a / (a + b) ] × Total',
+        latex: '\\text{Share of } a = \\frac{a}{a + b} \\times \\text{Total}',
+      },
+    ],
+    workedExamples: [
+      {
+        id: 'sl_ls_p_ex1',
+        title: 'Sharing an Amount in a Ratio',
+        problem: 'Share LKR 2,400 between Amal and Binu in the ratio 3 : 5.',
+        latex: '\\text{Total parts} = 3 + 5 = 8',
+        steps: [
+          'Find total ratio parts: 3 + 5 = 8 parts.',
+          'Value of 1 part: LKR 2,400 ÷ 8 = LKR 300.',
+          'Multiply: Amal gets 3 × 300 = LKR 900; Binu gets 5 × 300 = LKR 1,500.',
+        ],
+        finalAnswer: 'Amal: LKR 900, Binu: LKR 1,500',
+      },
+    ],
+  },
+  {
+    id: 'sl_ls_linear_angles',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'local_sl',
+    medium: 'en',
+    level: 'foundation',
+    levelBadge: 'Grades 6–9 • Lower Sec',
+    title: 'Linear Equations & Angles',
+    subtitle: 'Balancing two-step equations, straight-line angles & triangles',
+    estimatedMinutes: 7,
+    isPro: false,
+    summaryPoints: [
+      'Keep an equation balanced by performing the exact same operation on both sides.',
+      'Adjacent angles on a straight line sum to 180°, and angles around a point sum to 360°.',
+      'The interior angles of any triangle always add up to 180°.',
+    ],
+    keyFormulas: [
+      {
+        label: 'Linear Equation',
+        expression: 'ax + b = c  ⇒  x = (c − b) / a',
+        latex: 'ax + b = c \\implies x = \\frac{c - b}{a}',
+      },
+      {
+        label: 'Triangle Angle Sum',
+        expression: '∠A + ∠B + ∠C = 180°',
+        latex: '\\angle A + \\angle B + \\angle C = 180^\\circ',
+      },
+    ],
+    workedExamples: [
+      {
+        id: 'sl_ls_la_ex1',
+        title: 'Solving a Two-Step Equation',
+        problem: 'Solve the equation 3x + 7 = 22.',
+        latex: '3x + 7 = 22',
+        steps: [
+          'Subtract 7 from both sides: 3x = 22 − 7 = 15.',
+          'Divide both sides by 3: x = 15 ÷ 3 = 5.',
+        ],
+        finalAnswer: 'x = 5',
+      },
+    ],
+  },
   {
     id: 'sl_ol_quadratics',
     subjectId: 'maths',
@@ -79,6 +167,8 @@ export const TOPICS: Topic[] = [
     subtitle: 'Angles at the centre, same segment & cyclic quadrilaterals',
     estimatedMinutes: 10,
     isPro: false,
+    diagramUrl: DIAGRAM_CIRCLE_THEOREM,
+    diagramCaption: 'Angle at the centre O (2θ) equals twice the angle at the circumference B (θ)',
     summaryPoints: [
       'The angle subtended by an arc at the centre is twice the angle subtended at the circumference.',
       'Angles subtended by the same arc in the same segment are equal.',
@@ -162,6 +252,98 @@ export const TOPICS: Topic[] = [
           'Since sin 30° = 0.5, h = 10 × 0.5.',
         ],
         finalAnswer: 'Height = 5 m',
+      },
+    ],
+  },
+  {
+    id: 'sl_ol_pythagoras_ta',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
+    syllabusId: 'local_sl',
+    medium: 'ta',
+    level: 'foundation',
+    levelBadge: 'க.பொ.த சா/த • தமிழ்',
+    title: 'பைத்தகரஸ் தேற்றம் (Pythagoras Theorem)',
+    subtitle: 'செங்கோண முக்கோணியின் பக்க நீளங்களைக் கணக்கிடுதல்',
+    estimatedMinutes: 6,
+    isPro: false,
+    latex: 'a^2 + b^2 = c^2',
+    summaryPoints: [
+      'செங்கோண முக்கோணியில் செங்கோணத்திற்கு எதிரேயுள்ள மிக நீளமான பக்கம் செம்பக்கம் (c) எனப்படும்.',
+      'செம்பக்கத்தின் வர்க்கம் மற்றைய இரு செங்கோணப் பக்கங்களின் வர்க்கங்களின் கூட்டுத்தொகைக்குச் சமன்.',
+      '3–4–5 மற்றும் 6–8–10 போன்ற பைத்தகரஸ் மும்மைகளை நினைவில் வைத்திருப்பது பரீட்சையில் நேரத்தை மிச்சப்படுத்தும்.',
+    ],
+    keyFormulas: [
+      {
+        label: 'பைத்தகரஸ் தேற்றம்',
+        expression: 'a² + b² = c²',
+        latex: 'a^2 + b^2 = c^2',
+      },
+      {
+        label: 'செம்பக்கம் காணுதல்',
+        expression: 'c = √(a² + b²)',
+        latex: 'c = \\sqrt{a^2 + b^2}',
+      },
+    ],
+    workedExamples: [
+      {
+        id: 'sl_pyth_ta_ex1',
+        title: 'செம்பக்க நீளம் காணுதல்',
+        problem:
+          'ஒரு செங்கோண முக்கோணியின் செங்கோணப் பக்கங்கள் 3 cm மற்றும் 4 cm எனில், செம்பக்கத்தின் நீளத்தைக் காண்க.',
+        latex: 'c^2 = 3^2 + 4^2',
+        steps: [
+          'பைத்தகரஸ் தேற்றத்தைப் பிரதியிடுக: c² = 3² + 4².',
+          'வர்க்கங்களைக் கூட்டுக: c² = 9 + 16 = 25.',
+          'வர்க்கமூலம் எடுக்க: c = √25 = 5.',
+        ],
+        finalAnswer: 'c = 5 cm',
+      },
+    ],
+  },
+  {
+    id: 'sl_ol_pythagoras_si',
+    subjectId: 'maths',
+    levelId: 'ol_igcse',
+    syllabusId: 'local_sl',
+    medium: 'si',
+    level: 'foundation',
+    levelBadge: 'අ.පො.ස සා/පෙළ • සිංහල',
+    title: 'පයිතගරස් ප්‍රමේයය (Pythagoras Theorem)',
+    subtitle: 'සෘජුකෝණී ත්‍රිකෝණයක පාදවල දිග ගණනය කිරීම',
+    estimatedMinutes: 6,
+    isPro: false,
+    latex: 'a^2 + b^2 = c^2',
+    summaryPoints: [
+      'සෘජුකෝණී ත්‍රිකෝණයක සෘජුකෝණයට ඉදිරියෙන් ඇති දිගම පාදය කර්ණය (c) ලෙස හැඳින්වේ.',
+      'කර්ණයේ වර්ගය අනෙක් පාද දෙකේ වර්ගවල ඓක්‍යයට සමාන වේ.',
+      '3–4–5 සහ 6–8–10 වැනි පයිතගරස් ත්‍රික මතක තබා ගැනීම විභාගයේදී වේගයෙන් ගණන් සෑදීමට උපකාරී වේ.',
+    ],
+    keyFormulas: [
+      {
+        label: 'පයිතගරස් ප්‍රමේයය',
+        expression: 'a² + b² = c²',
+        latex: 'a^2 + b^2 = c^2',
+      },
+      {
+        label: 'කර්ණය සෙවීම',
+        expression: 'c = √(a² + b²)',
+        latex: 'c = \\sqrt{a^2 + b^2}',
+      },
+    ],
+    workedExamples: [
+      {
+        id: 'sl_pyth_si_ex1',
+        title: 'කර්ණයේ දිග සෙවීම',
+        problem:
+          'සෘජුකෝණී ත්‍රිකෝණයක සෘජුකෝණයට යාබද පාද 3 cm සහ 4 cm නම්, කර්ණයේ දිග සොයන්න.',
+        latex: 'c^2 = 3^2 + 4^2',
+        steps: [
+          'පයිතගරස් ප්‍රමේයය යොදන්න: c² = 3² + 4².',
+          'වර්ග එකතු කරන්න: c² = 9 + 16 = 25.',
+          'වර්ගමූලය ගන්න: c = √25 = 5.',
+        ],
+        finalAnswer: 'c = 5 cm',
       },
     ],
   },
@@ -266,6 +448,50 @@ export const TOPICS: Topic[] = [
   // CAMBRIDGE (CAIE)
   // ========================
   {
+    id: 'caie_ls_linear_angles',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'cambridge',
+    medium: 'en',
+    level: 'foundation',
+    levelBadge: 'Grades 6–9 • Lower Sec',
+    title: 'Linear Equations & Angle Rules',
+    subtitle: 'Two-step equations, straight-line angles & triangle angle sum',
+    estimatedMinutes: 7,
+    isPro: false,
+    summaryPoints: [
+      'Solve linear equations by applying the same inverse operation to both sides to isolate x.',
+      'Adjacent angles on a straight line always add up to 180° (supplementary angles).',
+      'The three interior angles of any triangle always sum to 180°.',
+    ],
+    keyFormulas: [
+      {
+        label: 'Two-Step Linear Equation',
+        expression: 'ax + b = c  ⇒  x = (c − b) / a',
+        latex: 'ax + b = c \\implies x = \\frac{c - b}{a}',
+      },
+      {
+        label: 'Angles on a Straight Line',
+        expression: '∠a + ∠b = 180°',
+        latex: '\\angle a + \\angle b = 180^\\circ',
+      },
+    ],
+    workedExamples: [
+      {
+        id: 'caie_ls_la_ex1',
+        title: 'Finding an Unknown Angle on a Straight Line',
+        problem: 'Two adjacent angles on a straight line are (2x + 10)° and 70°. Find x.',
+        latex: '(2x + 10)^\\circ + 70^\\circ = 180^\\circ',
+        steps: [
+          'Combine the constants: 2x + 80 = 180.',
+          'Subtract 80 from both sides: 2x = 100.',
+          'Divide by 2: x = 50.',
+        ],
+        finalAnswer: 'x = 50',
+      },
+    ],
+  },
+  {
     id: 'caie_igcse_lines',
     subjectId: 'maths',
     levelId: 'ol_igcse',
@@ -325,6 +551,8 @@ export const TOPICS: Topic[] = [
     subtitle: 'Exact π answers, sector areas & surface area of cones/cylinders',
     estimatedMinutes: 9,
     isPro: false,
+    diagramUrl: DIAGRAM_CIRCLE_SECTOR,
+    diagramCaption: 'Circle sector with centre O, radius r, central angle θ, and arc length L',
     summaryPoints: [
       'A sector of angle θ° is simply the fraction θ/360 of the full circle.',
       'Always check if Cambridge asks for the answer in terms of π or rounded to 3 significant figures.',
@@ -460,6 +688,48 @@ export const TOPICS: Topic[] = [
   // ========================
   // EDEXCEL (PEARSON)
   // ========================
+  {
+    id: 'edexcel_ls_percentages_ratios',
+    subjectId: 'maths',
+    levelId: 'lower_secondary',
+    syllabusId: 'edexcel',
+    medium: 'en',
+    level: 'foundation',
+    levelBadge: 'Grades 6–9 • Lower Sec',
+    title: 'Percentages & Ratio Sharing',
+    subtitle: 'Discounts, percentage increase/decrease & simplifying ratios',
+    estimatedMinutes: 7,
+    isPro: false,
+    summaryPoints: [
+      'A percentage is a fraction out of 100: to find p% of an amount, multiply by p/100.',
+      'For a percentage decrease (discount), subtract the percentage from 100% to get the multiplier.',
+      'Ratios compare quantities in the same units; simplify by dividing all parts by their HCF.',
+    ],
+    keyFormulas: [
+      {
+        label: 'Percentage Change',
+        expression: '% Change = [ (New − Original) / Original ] × 100%',
+        latex: '\\text{Percentage Change} = \\frac{\\text{New} - \\text{Original}}{\\text{Original}} \\times 100\\%',
+      },
+      {
+        label: 'Discount Multiplier',
+        expression: 'Sale Price = Original × (1 − d / 100)',
+        latex: '\\text{Sale Price} = \\text{Original} \\times \\left(1 - \\frac{d}{100}\\right)',
+      },
+    ],
+    workedExamples: [
+      {
+        id: 'edx_ls_p_ex1',
+        title: 'Calculating a Percentage Discount',
+        problem: 'A bicycle costs $120 and is reduced by 20% in a sale. Find the sale price.',
+        steps: [
+          'Calculate 20% of $120: 0.20 × 120 = $24.',
+          'Subtract the discount from the original price: 120 − 24 = 96.',
+        ],
+        finalAnswer: '$96',
+      },
+    ],
+  },
   {
     id: 'edexcel_igcse_sequences',
     subjectId: 'maths',
